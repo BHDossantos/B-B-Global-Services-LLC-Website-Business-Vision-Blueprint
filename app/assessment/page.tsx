@@ -91,6 +91,7 @@ export default function AssessmentPage() {
               {o.secondaryCta}
             </Link>
           </div>
+          <p className="mt-3 text-sm text-navy-500">{o.ctaNote}</p>
         </div>
       </Section>
     </>

@@ -14,11 +14,11 @@ export const costNoteOffer = {
   title: "Get a free one-page cost note",
   turnaround: "" as string,
   body:
-    "Send us last month's cloud cost summary with account numbers and names blacked out. Bruno reads it himself and sends you back one page: what your numbers show, one place money may be leaking, and one check your team can run this week at no cost.",
+    "Ask us about last month's cloud bill. If it's a fit, you share a summary with account numbers and names blacked out, Bruno reads it himself and sends you back one page: what your numbers show, one place money may be leaking, and one check your team can run this week at no cost.",
   steps: [
     {
-      title: "You send a summary",
-      text: "A screenshot or PDF of last month's bill broken down by service. Never passwords, access keys or console access.",
+      title: "You ask, we tell you what to send",
+      text: "If it's a fit, we tell you what to redact and where to send a summary of last month's bill by service. Never passwords, access keys or console access.",
     },
     {
       title: "We read it",
@@ -30,12 +30,14 @@ export const costNoteOffer = {
     },
   ],
   honesty:
-    "It's a quick read, not an audit, so we don't put a savings number on it. Confirming and sizing a leak is what the paid check is for.",
+    "It's a quick read, not an audit, so we don't put a savings number on it. Checking a possible leak properly is what the paid check is for.",
   nextStepTitle: "If the note finds something worth chasing",
   nextStep:
-    "The 5-day Cloud Cost and Reliability Check (€750, fixed fee) confirms it, puts a euro figure on each leak and gives you a fixed-price plan to fix them. The €750 is credited in full if you go on to the Production Reliability Sprint.",
-  cta: "Request my free cost note",
+    "The 5-day Cloud Cost and Reliability Check (€750, fixed fee) verifies it in your real setup, estimates the cost where the evidence supports it, and gives you a fixed-price plan to fix what we find. The €750 is credited in full if you go on to the Production Reliability Sprint.",
+  cta: "Ask about a free cost note",
+  ctaNote:
+    "Don't attach billing details to the booking form. We'll tell you what to redact and where to send it if you choose to proceed.",
   secondaryCta: "See what the €750 check includes",
   resultNudge:
-    "Want a second opinion in writing first? Send last month's cost summary, redacted, and we'll send back a free one-page note.",
+    "Want a second opinion in writing first? Ask about a free one-page note on last month's cloud bill.",
 } as const;

@@ -24,20 +24,24 @@ most common rejection reason.
 No build step and no dependencies. Vercel serves the HTML statically and runs
 `api/quote.js` as a function automatically.
 
-## Before you deploy: one thing to confirm
+## Still open: legal entity and postal address
 
-Search these files for `LEGAL_ENTITY_TBD` and replace it with the legal entity
-behind Thrust Insurance, because I could not determine it and should not guess:
+The pages say only "Thrust Insurance" for now. The `LEGAL_ENTITY_TBD` and
+`POSTAL_ADDRESS_TBD` placeholders were removed on 1 Dec 2026 so nothing reads
+"TBD" in public. No licence, registration or appointment record has verified
+which entity stands behind Thrust Insurance, so none is named.
 
-- If **Thrust Insurance is a trade name (DBA) of B&B Global Services LLC**, use
-  `Thrust Insurance, a trade name of B&B Global Services LLC`.
-- If it is **its own company**, use that company's registered name.
-- If you are an **appointed agent of an agency someone else owns**, use
-  `Bruno Dossantos, licensed insurance agent, appointed with <Agency legal name>`.
+Once it is verified, add the entity to the footer and the opening lines of
+`privacy.html` and `terms.html`, and the business mailing address to the footer
+and both Contact sections. The options are:
 
-Whatever you choose must match what you register with Twilio. Also add your
-business mailing address where `POSTAL_ADDRESS_TBD` appears — CAN-SPAM requires a
-physical address in commercial email, and carriers like to see it on the site.
+- Thrust Insurance as a trade name (DBA) of B&B Global Services LLC.
+- Thrust Insurance as its own registered company.
+- Bruno Dossantos as a licensed agent appointed with another agency, named in full.
+
+Whatever is chosen must match what is registered with Twilio. CAN-SPAM requires
+a physical postal address in commercial email, so add the address before any
+marketing email goes out under this brand.
 
 ## Deploy
 

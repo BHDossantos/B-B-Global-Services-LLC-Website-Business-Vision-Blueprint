@@ -11,6 +11,7 @@ import {
 } from "@/lib/content/assessment";
 import { getService } from "@/lib/content/services";
 import { siteConfig } from "@/lib/siteConfig";
+import { costNoteOffer } from "@/lib/content/cost-note-offer";
 
 type Phase = "questions" | "capture" | "result";
 
@@ -293,6 +294,12 @@ export function AssessmentTool() {
           leak. Its €750 is credited in full if you go on to the €4,500 Production Reliability Sprint.
         </p>
         )}
+        <p className="mt-3 text-sm text-navy-600">
+          {costNoteOffer.resultNudge}{" "}
+          <Link href="/assessment#cost-note" className="font-semibold text-accent-600 hover:text-accent-700">
+            How it works →
+          </Link>
+        </p>
       </div>
 
       <div className="mt-6 flex flex-col gap-3 sm:flex-row">

@@ -43,7 +43,7 @@ export default function AssessmentPage() {
               ))}
             </ul>
             <p className="mt-8 rounded-xl border border-navy-100 bg-navy-50 p-5 text-sm leading-relaxed text-navy-600">
-              Your score is instant. If you'd like a person to look at your real numbers, ask for the{" "}
+              Your score is instant. If you&apos;d like a person to look at your real numbers, ask for the{" "}
               <a href="#cost-note" className="font-semibold text-accent-600 hover:text-accent-700">
                 free one-page cost note
               </a>{" "}

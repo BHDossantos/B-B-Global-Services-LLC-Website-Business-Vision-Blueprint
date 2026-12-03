@@ -15,7 +15,8 @@ export async function POST(request: Request) {
   const ct = request.headers.get("content-type") || "";
   try {
     if (ct.includes("application/json")) {
-      email = (await request.json()).email || "";
+      const body = await request.json();
+      email = typeof body?.email === "string" ? body.email : "";
     } else {
       const form = await request.formData();
       email = String(form.get("email") || "");
@@ -29,15 +30,24 @@ export async function POST(request: Request) {
   }
 
   email = email.trim().toLowerCase();
-  if (!email || !EMAIL_RE.test(email)) {
+  if (!email || email.length > 320 || !EMAIL_RE.test(email)) {
     return NextResponse.json({ error: "A valid email is required." }, { status: 422 });
   }
 
   const record = { type: "unsubscribe", email, at: new Date().toISOString() };
 
   // Notify the operator so the suppression list can be updated promptly.
-  await Promise.allSettled([notifyEmail(record), notifyWebhook(record)]);
-  console.info("Unsubscribe request:", record);
+  // Only confirm the unsubscribe once a destination has accepted it, so a
+  // request is never silently dropped. Never log the address itself.
+  const results = await Promise.allSettled([notifyEmail(record), notifyWebhook(record)]);
+  const accepted = results.some((r) => r.status === "fulfilled" && r.value === true);
+  if (!accepted) {
+    console.error("unsubscribe.destination_unconfirmed");
+    return NextResponse.json(
+      { error: "We couldn't record your request. Please email us to unsubscribe." },
+      { status: 503 }
+    );
+  }
 
   return NextResponse.json({ ok: true });
 }
@@ -55,12 +65,12 @@ export async function GET(request: Request) {
   return NextResponse.redirect(new URL(`/unsubscribe?e=${encodeURIComponent(email)}`, request.url));
 }
 
-async function notifyEmail(record: { email: string; at: string; type?: string }) {
+async function notifyEmail(record: { email: string; at: string; type?: string }): Promise<boolean> {
   const apiKey = process.env.RESEND_API_KEY;
   const to = process.env.CONTACT_TO_EMAIL;
   const from = process.env.CONTACT_FROM_EMAIL;
-  if (!apiKey || !to || !from) return;
-  await fetch("https://api.resend.com/emails", {
+  if (!apiKey || !to || !from) return false;
+  const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -70,14 +80,16 @@ async function notifyEmail(record: { email: string; at: string; type?: string })
       text: `Suppress this address from outreach:\n\n${record.email}\n\nRun: npm run outreach -- unsubscribe --email ${record.email}\n\n(${record.at})`,
     }),
   });
+  return res.ok;
 }
 
-async function notifyWebhook(record: object) {
+async function notifyWebhook(record: object): Promise<boolean> {
   const url = process.env.CONTACT_WEBHOOK_URL;
-  if (!url) return;
-  await fetch(url, {
+  if (!url) return false;
+  const res = await fetch(url, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(record),
   });
+  return res.ok;
 }

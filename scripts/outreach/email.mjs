@@ -14,6 +14,12 @@ export function unsubscribeUrl(email) {
   return `${UNSUB_BASE}?e=${encodeURIComponent(email)}`;
 }
 
+// RFC 8058 one-click unsubscribe POSTs to the List-Unsubscribe URL. The
+// /unsubscribe page can't record a POST, so the header points at the API.
+function oneClickUnsubscribeUrl(email) {
+  return `${BRAND.site}/api/unsubscribe?e=${encodeURIComponent(email)}`;
+}
+
 /** Full plain-text body with signature + compliance footer appended. */
 export function composeFull(bodyText, prospect) {
   const sig = `\n\n— ${SENDER_NAME}\nB&B Global Services · ${BRAND.tagline}\n${BRAND.site}`;
@@ -57,7 +63,7 @@ export async function sendEmail({ to, subject, bodyText, prospect }) {
       text: fullText,
       html: toHtml(bodyText, prospect),
       headers: {
-        "List-Unsubscribe": `<${unsubscribeUrl(to)}>, <mailto:${REPLY_TO || SENDER_EMAIL}?subject=unsubscribe>`,
+        "List-Unsubscribe": `<${oneClickUnsubscribeUrl(to)}>, <mailto:${REPLY_TO || SENDER_EMAIL}?subject=unsubscribe>`,
         "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
       },
     }),

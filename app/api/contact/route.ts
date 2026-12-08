@@ -250,7 +250,9 @@ async function sendEmailNotification(lead: Lead, score: LeadScore): Promise<bool
       <p style="color:#94a3b8;font-size:12px;margin-top:20px">Submitted ${lead.submittedAt}</p>
     </div>`;
 
-  const res = await fetch("https://api.resend.com/emails", {
+  let res: Response;
+  try {
+    res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     signal: AbortSignal.timeout(4000),
     redirect: "error",
@@ -270,8 +272,18 @@ async function sendEmailNotification(lead: Lead, score: LeadScore): Promise<bool
       html,
     }),
   });
+  } catch (err) {
+    // Network/timeout failure before Resend answered. Log only the error
+    // class, never the message (it can echo request details).
+    console.error("contact.resend_unreachable", {
+      error: err instanceof Error ? err.name : "unknown",
+    });
+    throw err;
+  }
 
   if (!res.ok) {
+    // Status code only: no body, address or key ever reaches the logs.
+    console.error("contact.resend_rejected", { status: res.status });
     throw new Error(`Resend failed: ${res.status}`);
   }
   const receipt = await res.json();

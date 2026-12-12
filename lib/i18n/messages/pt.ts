@@ -218,7 +218,7 @@ export const pt: Widen<Messages> = {
       models: [
         {
           title: "Avaliações de escopo fixo",
-          body: "Revisões claras e com prazo definido, com entregáveis estabelecidos — como o Diagnóstico de Tecnologia — para que você saiba exatamente o que vai receber e quanto custa antes de começarmos.",
+          body: "Revisões claras e com prazo definido, com entregáveis estabelecidos — como a Avaliação de custos de nuvem e confiabilidade de €750 — para que você saiba exatamente o que vai receber e quanto custa antes de começarmos.",
         },
         {
           title: "Projetos baseados em valor",
@@ -237,6 +237,39 @@ export const pt: Widen<Messages> = {
       ctaCopy:
         "Faça o Diagnóstico Gratuito de Tecnologia ou agende uma conversa rápida — recomendaremos o ponto de partida certo e entregaremos uma proposta clara e personalizada.",
       ctaButton: "Fale com um Especialista",
+      seeWhatsIncluded: "Veja o que está incluído",
+      faqEyebrow: "Antes de agendar",
+      faqTitle: "Perguntas sobre a avaliação de €750",
+      faqs: [
+        {
+          question: "O que acontece durante a avaliação de 5 dias?",
+          answer: "Analisamos sua conta de nuvem, sua confiabilidade e seu pipeline de entrega. Você recebe os riscos classificados como altos ou médios em custo, confiabilidade, segurança e entrega, uma estimativa em euros para cada vazamento, os três principais vazamentos ordenados por impacto em euros e um plano de preço fixo para corrigi-los. Termina com uma reunião de 30 minutos com Bruno para apresentar os resultados.",
+        },
+        {
+          question: "Qual a diferença para o Diagnóstico de Tecnologia gratuito?",
+          answer: "O Diagnóstico gratuito é uma autoavaliação online de 2 minutos: você responde oito perguntas e recebe uma primeira leitura de onde está. A avaliação de €750 é trabalho prático sobre sua conta de nuvem, seus sistemas e seu pipeline reais, ao longo de 5 dias.",
+        },
+        {
+          question: "E se não seguirmos para o sprint?",
+          answer: "O plano de correção é seu. Sua própria equipe ou outro fornecedor pode executá-lo, e não há obrigação de continuar conosco.",
+        },
+        {
+          question: "Como funciona o abatimento dos €750?",
+          answer: "Se você seguir para o Sprint de Confiabilidade em Produção de €4.500, os €750 são abatidos integralmente, então a avaliação não custa nada a mais.",
+        },
+        {
+          question: "Como é o pagamento?",
+          answer: "Os dois têm preço fixo, sem cobrança por hora. A avaliação custa €750, faturada antes de começarmos. O sprint custa €4.500, com metade na assinatura.",
+        },
+        {
+          question: "Com quais nuvens vocês trabalham?",
+          answer: "AWS, Microsoft Azure e Google Cloud.",
+        },
+        {
+          question: "Para que serve a conversa de 20 minutos?",
+          answer: "É uma conversa rápida para ver se a avaliação faz sentido para a sua situação antes de você assumir qualquer compromisso.",
+        },
+      ],
     },
     about: {
       eyebrow: "Sobre",

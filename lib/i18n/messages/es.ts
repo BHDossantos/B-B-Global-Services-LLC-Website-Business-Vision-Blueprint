@@ -223,7 +223,7 @@ export const es: Widen<Messages> = {
       models: [
         {
           title: "Evaluaciones de alcance fijo",
-          body: "Revisiones claras y acotadas en el tiempo con entregables definidos — como el Diagnóstico Tecnológico — para que sepas exactamente qué recibirás y cuánto cuesta antes de empezar.",
+          body: "Revisiones claras y acotadas en el tiempo con entregables definidos — como la Revisión de costes cloud y fiabilidad de €750 — para que sepas exactamente qué recibirás y cuánto cuesta antes de empezar.",
         },
         {
           title: "Proyectos basados en el valor",
@@ -242,6 +242,39 @@ export const es: Widen<Messages> = {
       ctaCopy:
         "Realiza el Diagnóstico Tecnológico gratuito o agenda una breve llamada — te recomendaremos el mejor punto de partida y te daremos una propuesta clara y personalizada.",
       ctaButton: "Habla con un Experto",
+      seeWhatsIncluded: "Ver qué incluye",
+      faqEyebrow: "Antes de reservar",
+      faqTitle: "Preguntas sobre la revisión de €750",
+      faqs: [
+        {
+          question: "¿Qué ocurre durante la revisión de 5 días?",
+          answer: "Revisamos tu factura cloud, tu fiabilidad y tu pipeline de entrega. Recibes los riesgos clasificados como altos o medios en coste, fiabilidad, seguridad y entrega, una estimación en euros de cada fuga, las tres fugas principales ordenadas por impacto en euros y un plan de precio fijo para corregirlas. Termina con una llamada de 30 minutos con Bruno para presentar los resultados.",
+        },
+        {
+          question: "¿En qué se diferencia del Diagnóstico Tecnológico gratuito?",
+          answer: "El Diagnóstico gratuito es una autoevaluación online de 2 minutos: respondes ocho preguntas y obtienes una primera lectura de dónde estás. La revisión de €750 es trabajo práctico sobre tu factura cloud, tus sistemas y tu pipeline reales, durante 5 días.",
+        },
+        {
+          question: "¿Y si no continuamos con el sprint?",
+          answer: "El plan de corrección es tuyo. Puede ejecutarlo tu propio equipo u otro proveedor, y no hay ninguna obligación de seguir con nosotros.",
+        },
+        {
+          question: "¿Cómo funciona el descuento de los €750?",
+          answer: "Si continúas con el Sprint de Fiabilidad en Producción de €4.500, los €750 se descuentan íntegramente, así que la revisión no te cuesta nada extra.",
+        },
+        {
+          question: "¿Cómo se paga?",
+          answer: "Ambos tienen precio fijo, no facturación por horas. La revisión cuesta €750 y se factura antes de empezar. El sprint cuesta €4.500, con la mitad a la firma.",
+        },
+        {
+          question: "¿Con qué nubes trabajáis?",
+          answer: "AWS, Microsoft Azure y Google Cloud.",
+        },
+        {
+          question: "¿Para qué es la llamada de 20 minutos?",
+          answer: "Es una conversación breve para ver si la revisión encaja con tu situación antes de comprometerte a nada.",
+        },
+      ],
     },
     about: {
       eyebrow: "Nosotros",

@@ -1,18 +1,20 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { Icon } from "./Icon";
 import { cn } from "./ui";
-import {
-  assessmentQuestions,
-  getTier,
-  maxScore,
-} from "@/lib/content/assessment";
+import { assessmentQuestions } from "@/lib/content/assessment";
+import { assessmentFinding, intentOptions, type AssessmentReport } from "@/lib/assessmentReport";
 import { getService } from "@/lib/content/services";
 import { siteConfig } from "@/lib/siteConfig";
 
 type Phase = "questions" | "capture" | "result";
+type ReportEmail = "accepted" | "unconfirmed" | "not_configured";
+type Submission = {
+  answers: Record<string, number>; email: string; company: string; intent: string;
+  callback: boolean; phone?: string; website: string;
+};
 
 const inputClass =
   "mt-1.5 w-full rounded-lg border border-navy-200 bg-white px-3.5 py-2.5 text-sm text-navy-900 shadow-sm transition placeholder:text-navy-400 focus:border-accent-400 focus:outline-none focus:ring-2 focus:ring-accent-100";
@@ -23,75 +25,47 @@ export function AssessmentTool() {
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
-
-  const total = useMemo(
-    () => Object.values(answers).reduce((a, b) => a + b, 0),
-    [answers]
-  );
-  const [shared, setShared] = useState(false);
-  const tier = getTier(total);
-  const percent = Math.round((total / maxScore) * 100);
-
+  const [callback, setCallback] = useState(false);
+  const [report, setReport] = useState<AssessmentReport | null>(null);
+  const [emailed, setEmailed] = useState<ReportEmail | null>(null);
+  const [last, setLast] = useState<Submission | null>(null);
   const current = assessmentQuestions[step];
   const progress = Math.round((step / assessmentQuestions.length) * 100);
 
   function choose(score: number) {
-    const next = { ...answers, [current.id]: score };
-    setAnswers(next);
-    if (step < assessmentQuestions.length - 1) {
-      setStep(step + 1);
-    } else {
-      setPhase("result");
-    }
+    setAnswers({ ...answers, [current.id]: score });
+    if (step < assessmentQuestions.length - 1) setStep(step + 1);
+    else setPhase("capture");
   }
 
-  // Weakest pillars drive the personalized recommendations.
-  const weakest = useMemo(() => {
-    return [...assessmentQuestions]
-      .map((q) => ({ q, score: answers[q.id] ?? 0 }))
-      .sort((a, b) => a.score - b.score)
-      .slice(0, 3)
-      .map(({ q }) => q);
-  }, [answers]);
-
-  async function handleCapture(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
+  async function submit(input: Submission) {
+    if (submitting) return;
     setSubmitting(true);
     setError("");
-    const form = e.currentTarget;
-    const data = Object.fromEntries(new FormData(form).entries());
-    if (data.company_website) {
-      setPhase("result");
-      return;
-    }
-
-    const breakdown = assessmentQuestions
-      .map((q) => `${q.pillar}: ${answers[q.id] ?? 0}/3`)
-      .join("; ");
-
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: data.name,
-          email: data.email,
-          company: data.company,
-          service: "Technology Health Check (self-assessment)",
-          message: `Self-assessment result: ${total}/${maxScore} (${percent}%) — Tier: ${tier.label}. Breakdown — ${breakdown}.`,
-        }),
+      const res = await fetch("/api/assessment-report", {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(input),
       });
-      if (!res.ok) {
-        const body = await res.json().catch(() => ({}));
-        throw new Error(body.error || "Something went wrong.");
-      }
-      setShared(true);
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok || !body.report) throw new Error(body.error || "We couldn’t confirm your request. Please try again.");
+      setReport(body.report);
+      setEmailed(body.reportEmail);
+      setLast(body.reportEmail === "accepted" ? null : input);
       setPhase("result");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Something went wrong.");
+      setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
     } finally {
       setSubmitting(false);
     }
+  }
+
+  async function handleCapture(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = new FormData(e.currentTarget);
+    await submit({ answers, email: String(form.get("email") || ""), company: String(form.get("company") || ""),
+      intent: String(form.get("intent") || ""), callback,
+      ...(callback ? { phone: String(form.get("phone") || "") } : {}),
+      website: String(form.get("website") || "") });
   }
 
   // ── Questions ──────────────────────────────────────────────
@@ -142,73 +116,59 @@ export function AssessmentTool() {
     );
   }
 
-  // ── Lead capture ───────────────────────────────────────────
   if (phase === "capture") {
     return (
       <div className="rounded-2xl border border-navy-100 bg-white p-6 shadow-sm sm:p-8">
-        <div className="flex items-center gap-2 text-sm font-semibold text-accent-600">
-          <Icon name="check" className="h-5 w-5" /> All {assessmentQuestions.length}{" "}
-          questions answered
-        </div>
-        <h2 className="mt-3 text-2xl font-bold text-navy-900">
-          Discuss your results with our team
-        </h2>
-        <p className="mt-2 text-sm text-navy-600">
-          Send your assessment and contact details to our team to request a follow-up.
-          Your results are already available without submitting this form.
+        <p className="text-sm font-semibold text-accent-700">One finding from your answers</p>
+        <h2 className="mt-3 text-2xl font-bold text-navy-900">{assessmentFinding(answers)}</h2>
+        <p className="mt-3 text-sm text-navy-600">
+          Enter your email and company name to see your full report and get a private email copy.
+          Personal and work email addresses are both welcome.
         </p>
-
-        <form onSubmit={handleCapture} className="mt-6">
-          <div className="hidden" aria-hidden="true">
-            <label htmlFor="company_website">Company website</label>
-            <input id="company_website" name="company_website" tabIndex={-1} autoComplete="off" />
+        <form onSubmit={handleCapture} className="mt-6 space-y-4">
+          <div hidden aria-hidden="true">
+            <label htmlFor="assessment-website">Website</label>
+            <input id="assessment-website" name="website" tabIndex={-1} autoComplete="off" />
           </div>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label htmlFor="assessment-email" className="block text-sm font-medium text-navy-800">Email (required)</label>
+            <input id="assessment-email" name="email" type="email" autoComplete="email" required maxLength={254} className={inputClass} />
+          </div>
+          <div>
+            <label htmlFor="assessment-company" className="block text-sm font-medium text-navy-800">Company name (required)</label>
+            <input id="assessment-company" name="company" autoComplete="organization" required maxLength={160} className={inputClass} />
+          </div>
+          <div>
+            <label htmlFor="assessment-intent" className="block text-sm font-medium text-navy-800">Are you planning any technology changes in the next 90 days?</label>
+            <select id="assessment-intent" name="intent" defaultValue="" required className={inputClass}>
+              <option value="" disabled>Select one</option>
+              {intentOptions.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+            </select>
+          </div>
+          <label className="flex items-start gap-2 text-sm text-navy-800">
+            <input type="checkbox" name="callback" checked={callback} onChange={e => setCallback(e.currentTarget.checked)} />
+            I’d like B&B to call me about this assessment.
+          </label>
+          {callback && (
             <div>
-              <label htmlFor="a-name" className="block text-sm font-medium text-navy-800">
-                Name <span className="text-accent-600">*</span>
-              </label>
-              <input id="a-name" name="name" required className={inputClass} placeholder="Jane Smith" />
+              <label htmlFor="assessment-phone" className="block text-sm font-medium text-navy-800">Callback phone number (required for a callback)</label>
+              <input id="assessment-phone" name="phone" type="tel" autoComplete="tel" required maxLength={32} className={inputClass} />
             </div>
-            <div>
-              <label htmlFor="a-company" className="block text-sm font-medium text-navy-800">
-                Company
-              </label>
-              <input id="a-company" name="company" className={inputClass} placeholder="Acme Inc." />
-            </div>
-          </div>
-          <div className="mt-4">
-            <label htmlFor="a-email" className="block text-sm font-medium text-navy-800">
-              Work email <span className="text-accent-600">*</span>
-            </label>
-            <input id="a-email" name="email" type="email" required className={inputClass} placeholder="jane@acme.com" />
-          </div>
-
-          {error && (
-            <p className="mt-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>
           )}
-
-          <button
-            type="submit"
-            disabled={submitting}
-            className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent-500 px-6 py-3 text-base font-semibold text-white shadow-sm transition hover:bg-accent-600 disabled:opacity-70 sm:w-auto"
-          >
-            {submitting ? "Sending…" : "Request a Follow-up"}
-            {!submitting && <Icon name="arrow" className="h-4 w-4" />}
+          <p className="text-xs text-navy-600">B&B receives your assessment request and uses your email to send this report. We’ll call only if you ask. No texts or newsletter subscription. <Link href="/privacy" className="underline">Privacy policy</Link></p>
+          {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
+          <button type="submit" disabled={submitting} className="inline-flex items-center gap-2 rounded-lg bg-accent-500 px-6 py-3 font-semibold text-white disabled:opacity-70">
+            {submitting ? "Preparing your report…" : "Get my full report"}
           </button>
-          <p className="mt-3 text-xs text-navy-500">
-            We respect your privacy and never share your information.
-          </p>
-          <button type="button" disabled={submitting} onClick={() => setPhase("result")}
-            className="mt-4 block text-sm font-semibold text-accent-600">
-            Back to my results
-          </button>
+          <button type="button" disabled={submitting} onClick={() => { setError(""); setPhase("questions"); }} className="block text-sm font-semibold text-accent-600">Back to my answers</button>
         </form>
       </div>
     );
   }
 
   // ── Result ─────────────────────────────────────────────────
+  if (!report) return null;
+  const { total, maxScore, percent, tier } = report;
   return (
     <div className="rounded-2xl border border-navy-100 bg-white p-6 shadow-sm sm:p-8">
       <div className="flex flex-col items-center text-center">
@@ -244,8 +204,8 @@ export function AssessmentTool() {
           Your maturity by area
         </h3>
         <ul className="mt-4 space-y-3">
-          {assessmentQuestions.map((q) => {
-            const score = answers[q.id] ?? 0;
+          {report.areas.map((q) => {
+            const score = q.score;
             return (
               <li key={q.id} className="flex items-center gap-3">
                 <span className="w-44 flex-none text-sm text-navy-700">{q.pillar}</span>
@@ -272,7 +232,7 @@ export function AssessmentTool() {
           Recommended focus areas
         </h3>
         <ul className="mt-3 space-y-2">
-          {weakest.map((q) => {
+          {report.focus.map((q) => {
             const svc = getService(q.serviceSlug);
             return (
               <li key={q.id} className="flex items-center justify-between gap-3 text-sm">
@@ -301,14 +261,18 @@ export function AssessmentTool() {
 
       <div className="mt-8 rounded-xl border border-navy-200 p-5">
         <p className="text-sm text-navy-600">These results are based on your answers, not an independent audit.</p>
-        {shared ? (
-          <p role="status" className="mt-3 font-semibold text-accent-700">Your follow-up request was received.</p>
+        {emailed === "accepted" ? (
+          <p role="status" className="mt-3 font-semibold text-accent-700">Your report was queued for email. Check your inbox.</p>
         ) : (
-          <button type="button" onClick={() => setPhase("capture")}
-            className="mt-3 font-semibold text-accent-600">Discuss these results with our team →</button>
+          <div className="mt-3">
+            <p role="status" className="text-sm text-navy-600">{error || "Your report is available here, but we couldn’t confirm the email was queued."}</p>
+            <button type="button" disabled={submitting} onClick={() => { if (last) void submit(last); }}
+              className="mt-2 font-semibold text-accent-600">{submitting ? "Retrying…" : "Retry sending the email copy"}</button>
+          </div>
         )}
-        <button type="button" onClick={() => { setStep(0); setShared(false); setError(""); setPhase("questions"); }}
-          className="mt-3 block text-sm text-navy-600 underline">Review my answers</button>
+        <button type="button" disabled={submitting} onClick={() => {
+          setStep(0); setAnswers({}); setReport(null); setEmailed(null); setLast(null); setError(""); setCallback(false); setPhase("questions");
+        }} className="mt-3 block text-sm text-navy-600 underline">Start a new assessment</button>
       </div>
       <div className="mt-6 flex flex-col gap-3 sm:flex-row">
         <Link
@@ -327,4 +291,5 @@ export function AssessmentTool() {
     </div>
   );
 }
+
 

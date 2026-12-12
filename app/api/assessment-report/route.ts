@@ -42,11 +42,13 @@ function validate(data: unknown) {
   if (Object.keys(input).some(k => !["answers", "company", "email", "intent", "callback", "phone", "website"].includes(k))) return null;
   if (input.website !== undefined && input.website !== "") return null;
   if (typeof input.email !== "string" || typeof input.company !== "string" ||
-      typeof input.callback !== "boolean" || typeof input.intent !== "string") return null;
+      typeof input.callback !== "boolean" || (input.intent !== undefined && typeof input.intent !== "string")) return null;
   const email = input.email.trim();
   const company = input.company.trim();
   if (email.length > 254 || !emailPattern.test(email) || !company || company.length > 160 || !textPattern.test(company)) return null;
-  const intent = intentOptions.find(([key]) => key === input.intent);
+  const intent = input.intent === "" || input.intent === undefined
+    ? (["unknown", "Not answered"] as const)
+    : intentOptions.find(([key]) => key === input.intent);
   if (!intent || !input.answers || typeof input.answers !== "object" || Array.isArray(input.answers)) return null;
   if (Object.keys(input.answers).length !== assessmentQuestions.length) return null;
   const given = input.answers as Record<string, unknown>;
@@ -112,14 +114,14 @@ export async function POST(request: Request) {
   let raw: unknown;
   try { raw = await readBody(request); } catch { return response({ error: "Invalid assessment request." }, 400); }
   const input = validate(raw);
-  if (!input) return response({ error: "Enter a valid email and company name, select your timeframe, and provide a valid number only if you want a callback." }, 422);
+  if (!input) return response({ error: "Enter a valid email and company name, and provide a valid number only if you want a callback." }, 422);
 
   const { email, company, answers, intent, intentLabel, callback, phone } = input;
   const report = buildAssessmentReport(answers);
   const key = createHash("sha256").update(JSON.stringify({ email, company, answers, intent, callback, phone })).digest("hex");
   const from = process.env.ASSESSMENT_FROM_EMAIL || process.env.CONTACT_FROM_EMAIL;
   const callbackLine = callback ? `Callback requested: ${phone}` : "Callback not requested.";
-  const crmLead = { source: "technology-health-check", email, company, intent90Days: intent, callbackRequested: callback,
+  const crmLead = { source: "technology-health-check", email, company, intent90Days: intent, qualification: intent === "unknown" ? "pending_intent" : "ready_for_review", callbackRequested: callback,
     ...(callback && phone ? { phone } : {}), score: report.total, maxScore: report.maxScore, tier: report.tier.label,
     smsConsent: false, newsletterOptIn: false };
   const crm = await captureCrm(crmLead, `assessment/crm/${key}`);

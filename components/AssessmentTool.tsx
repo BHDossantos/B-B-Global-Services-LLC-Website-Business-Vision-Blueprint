@@ -140,8 +140,8 @@ export function AssessmentTool() {
           </div>
           <div>
             <label htmlFor="assessment-intent" className="block text-sm font-medium text-navy-800">Are you planning any technology changes in the next 90 days?</label>
-            <select id="assessment-intent" name="intent" defaultValue="" required className={inputClass}>
-              <option value="" disabled>Select one</option>
+            <select id="assessment-intent" name="intent" defaultValue="" className={inputClass}>
+              <option value="">Prefer not to answer</option>
               {intentOptions.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
             </select>
           </div>

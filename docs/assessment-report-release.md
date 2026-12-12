@@ -1,6 +1,6 @@
 # Technology Health Check report: staged release checks
 
-The assessment now shows one finding in the browser and requests only email, company name, 90-day intent, and a phone number if a callback is requested. Results are calculated again on the server from all eight answers. A durable CRM intake receipt is required before showing the complete assessment or contacting the visitor. An operator notification and a private plain-text report email are separate provider operations. A Resend ID means accepted for delivery, not delivered to the recipient. The page does not claim otherwise.
+The assessment now shows one finding in the browser and requires email and company name, asks optional 90-day intent, and requires a phone number only if a callback is requested. Skipped intent stays on hold for qualification. Results are calculated again on the server from all eight answers. A durable CRM intake receipt is required before showing the complete assessment or contacting the visitor. An operator notification and a private plain-text report email are separate provider operations. A Resend ID means accepted for delivery, not delivered to the recipient. The page does not claim otherwise.
 
 ## Required configuration and validation before release
 

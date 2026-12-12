@@ -157,3 +157,14 @@ test('missing CRM is a launch gate, not an implicit switch to email capture',asy
   assert.equal(r.status,503);assert.equal(d.capture.crm,'not_configured');
   assert.equal(d.report,undefined);assert.equal(h.provider.length,0);
 });
+
+test('90-day intent is optional; skipped intent stays unqualified',async()=>{
+  const h=setup();h.finish();
+  const select=h.nodes(h.render()).find(n=>n.type==='select'&&n.props.name==='intent');
+  assert.notEqual(select.props.required,true);
+  await h.submit({intent:''});
+  assert.match(h.text(h.render()),/Your maturity by area/);
+  const saved=h.provider.find(p=>p.url===CRM).body;
+  assert.equal(saved.intent90Days,'unknown');
+  assert.equal(saved.qualification,'pending_intent');
+});

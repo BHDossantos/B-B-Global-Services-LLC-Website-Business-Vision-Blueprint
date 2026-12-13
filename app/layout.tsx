@@ -49,19 +49,16 @@ export const metadata: Metadata = {
     "offshore managed services",
   ],
   authors: [{ name: siteConfig.name }],
+  // No fixed title, description or url here: Next.js fills og:title,
+  // og:description and the twitter equivalents from each page's own
+  // metadata, so a shared link to /pricing previews as Pricing, not Home.
   openGraph: {
     type: "website",
     siteName: siteConfig.name,
-    title:
-      "B&B Global Services | Technology Consulting, App Development & Managed IT Services",
-    description: siteConfig.description,
-    url: siteConfig.url,
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "B&B Global Services",
-    description: siteConfig.description,
   },
   robots: { index: true, follow: true },
 };

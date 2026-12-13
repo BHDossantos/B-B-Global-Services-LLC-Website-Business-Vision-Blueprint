@@ -1,10 +1,18 @@
+import type { Metadata } from "next";
 import { Container, Button } from "@/components/ui";
+
+// Gives the 404 its own tab title ("Page not found | B&B Global Services")
+// instead of the home page title, and keeps it out of search results.
+export const metadata: Metadata = {
+  title: "Page not found",
+  robots: { index: false, follow: true },
+};
 
 export default function NotFound() {
   return (
     <Container>
       <div className="flex min-h-[60vh] flex-col items-center justify-center py-20 text-center">
-        <p className="text-sm font-semibold uppercase tracking-widest text-accent-600">
+        <p className="text-sm font-semibold uppercase tracking-widest text-accent-700">
           404
         </p>
         <h1 className="mt-3 text-3xl font-bold text-navy-900 sm:text-4xl">

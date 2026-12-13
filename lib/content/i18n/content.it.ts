@@ -292,7 +292,7 @@ export const itContent: ContentOverlay = {
     ],
     engagementOffers: [
       {
-        name: "Check-up Tecnologico",
+        name: "Revisione Tecnologica e Roadmap a 90 Giorni",
         tagline: "Una revisione rapida a perimetro fisso e una roadmap a 90 giorni.",
         includes: [
           "Analisi dello stato attuale",

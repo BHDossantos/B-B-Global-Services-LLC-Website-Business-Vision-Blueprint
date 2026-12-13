@@ -435,7 +435,7 @@ export const testimonials: Testimonial[] = [];
 
 export const engagementOffers = [
   {
-    name: "Technology Health Check",
+    name: "Technology Review and 90-Day Roadmap",
     tagline: "A fast, fixed-scope review and 90-day roadmap.",
     includes: [
       "Current state review",

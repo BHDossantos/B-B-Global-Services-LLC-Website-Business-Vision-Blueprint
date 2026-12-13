@@ -13,7 +13,12 @@ export const dynamic = "force-dynamic";
 /** Resend sandbox sender: restricted to the account owner, not prospects. */
 const FALLBACK_SENDER_DOMAIN = "resend.dev";
 
-type DomainState = "verified" | "unverified" | "not_found" | "unknown";
+/**
+ * "not_checked" means the key was refused permission to read the domain list
+ * (401/403). Sending-only (restricted) Resend keys cannot list domains, and a
+ * sending-only key is the recommended setup, so this is not a fault.
+ */
+type DomainState = "verified" | "unverified" | "not_found" | "not_checked" | "unknown";
 
 function domainOf(address: string): string {
   // Handles both "a@b.com" and "Name <a@b.com>".
@@ -32,6 +37,7 @@ async function senderDomainState(
       signal: AbortSignal.timeout(5000),
       cache: "no-store",
     });
+    if (res.status === 401 || res.status === 403) return "not_checked";
     if (!res.ok) return "unknown";
     const body = (await res.json()) as { data?: { name?: string; status?: string }[] };
     const entry = body.data?.find((d) => d.name?.toLowerCase() === domain);
@@ -80,6 +86,11 @@ export async function GET() {
       `Sending from the ${FALLBACK_SENDER_DOMAIN} testing fallback. Only the Resend account owner can receive these emails; external auto-replies are unavailable. Delivery has not been verified.`
     );
   }
+  if (senderDomainStatus === "not_checked") {
+    notes.push(
+      "The sending domain was not checked: the Resend key is restricted to sending and cannot read the domain list. Use a separate read-only key if this check should confirm the domain."
+    );
+  }
   if (senderDomainStatus === "unknown" && emailConfigured) {
     notes.push("Could not reach Resend to confirm the sending domain's status.");
   }
@@ -90,9 +101,12 @@ export async function GET() {
   }
 
   // Unknown provider state is not delivery proof; keep the canary degraded
-  // until production email configuration can be verified.
-  const leadDeliveryBroken =
-    !emailConfigured || usingFallbackSender || senderDomainStatus !== "verified";
+  // until production email configuration can be verified. A restricted
+  // (sending-only) key that may not read the domain list is reported as
+  // "not_checked" and does not by itself degrade the canary.
+  const domainAcceptable =
+    senderDomainStatus === "verified" || senderDomainStatus === "not_checked";
+  const leadDeliveryBroken = !emailConfigured || usingFallbackSender || !domainAcceptable;
 
   const body = {
     status: leadDeliveryBroken ? "degraded" : "ok",

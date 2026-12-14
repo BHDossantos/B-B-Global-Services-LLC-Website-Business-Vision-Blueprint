@@ -293,7 +293,7 @@ export const ptContent: ContentOverlay = {
     ],
     engagementOffers: [
       {
-        name: "Diagnóstico de Tecnologia",
+        name: "Revisão de Tecnologia e Roadmap de 90 Dias",
         tagline: "Uma revisão rápida, de escopo fechado, com roadmap de 90 dias.",
         includes: [
           "Revisão do estado atual",

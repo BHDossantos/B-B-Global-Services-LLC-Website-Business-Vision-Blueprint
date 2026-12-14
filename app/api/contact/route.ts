@@ -164,12 +164,19 @@ function scoreLead(lead: Lead): LeadScore {
   let score = 0;
 
   const budgetPoints: Record<string, number> = {
+    "Under €5,000": 5,
+    "€5,000–€10,000": 10,
+    "€10,000–€25,000": 15,
+    "€25,000–€100,000": 30,
+    "€100,000–€250,000": 40,
+    "€250,000+": 50,
+    "Monthly managed services": 35,
+    // Earlier dollar options, still accepted from pages cached before the switch.
     "Under $10,000": 5,
     "$10,000–$25,000": 15,
     "$25,000–$100,000": 30,
     "$100,000–$250,000": 40,
     "$250,000+": 50,
-    "Monthly managed services": 35,
   };
   score += budgetPoints[lead.budget] ?? 0;
 

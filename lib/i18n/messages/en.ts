@@ -409,6 +409,7 @@ export const en = {
     // Display labels for select options. The submitted values stay in English
     // (see ContactForm) so lead scoring and CRM fields remain stable.
     services: [
+      "€750 Cloud Cost and Reliability Check",
       "Strategy & Advisory",
       "Application & Product Development",
       "Cloud, DevOps & Platform Engineering",
@@ -418,11 +419,12 @@ export const en = {
       "Not sure yet",
     ],
     budgets: [
-      "Under $10,000",
-      "$10,000–$25,000",
-      "$25,000–$100,000",
-      "$100,000–$250,000",
-      "$250,000+",
+      "Under €5,000",
+      "€5,000–€10,000",
+      "€10,000–€25,000",
+      "€25,000–€100,000",
+      "€100,000–€250,000",
+      "€250,000+",
       "Monthly managed services",
     ],
     timelines: ["Immediately", "1–3 months", "3–6 months", "6+ months", "Just exploring"],

@@ -50,7 +50,7 @@ export function UnsubscribeForm({ initialEmail }: { initialEmail: string }) {
         className="mt-1.5 w-full rounded-lg border border-navy-200 px-3.5 py-2.5 text-sm focus:border-accent-400 focus:outline-none focus:ring-2 focus:ring-accent-100"
       />
       {status === "error" && (
-        <p className="mt-2 text-left text-xs text-red-600">Something went wrong — please email hello@bnbglobal.net.</p>
+        <p className="mt-2 text-left text-xs text-red-600">Something went wrong. Please try again or <a href="/contact" className="underline">use the contact form</a> and mention your unsubscribe request.</p>
       )}
       <button
         type="submit"

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/PageHeader";
 import { Section, SectionHeading, Button, Card } from "@/components/ui";
 import { Icon } from "@/components/Icon";
-import { siteConfig } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
   title: "Careers",
@@ -25,7 +24,7 @@ export default function CareersPage() {
         title="Build, Secure, and Operate What Matters"
         description="We're assembling a team of operators across cloud, software, security, reliability, and managed services. No open roles are posted yet — but we're always glad to meet exceptional people."
       >
-        <Button href={`mailto:${siteConfig.email}?subject=Careers%20at%20B%26B%20Global%20Services`} external>
+        <Button href="/contact">
           Introduce Yourself
         </Button>
       </PageHeader>
@@ -53,8 +52,8 @@ export default function CareersPage() {
             SRE, or managed services — and we&apos;ll keep you in mind as we grow.
           </p>
           <div className="mt-6">
-            <Button href={`mailto:${siteConfig.email}?subject=Careers%20at%20B%26B%20Global%20Services`} external>
-              Email {siteConfig.email}
+            <Button href="/contact">
+              Use the contact form
             </Button>
           </div>
         </div>

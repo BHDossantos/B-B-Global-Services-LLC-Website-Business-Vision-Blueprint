@@ -207,3 +207,20 @@ test('repeated submissions from one IP are refused with 429 before any email is 
   // A different visitor is unaffected.
   assert.equal((await r.submit(valid, { 'x-forwarded-for': '198.51.100.4' })).status, 200);
 });
+
+test('private contact recipient overrides legacy config only for contact lead notifications', async () => {
+  const env = { ...emailEnv, CONTACT_PRIVATE_TO_EMAIL: 'private@example.test' };
+  const contact = route(env, async () => Response.json({ id: 'accepted-message' }));
+  assert.equal((await contact.submit()).status, 200);
+  const team = JSON.parse(contact.calls[0].options.body);
+  const courtesy = JSON.parse(contact.calls[1].options.body);
+  assert.deepEqual(team.to, ['private@example.test']);
+  assert.equal(team.reply_to, valid.email);
+  assert.deepEqual(courtesy.to, [valid.email]);
+  assert.equal(courtesy.reply_to, undefined);
+  assert.ok(!JSON.stringify(courtesy).includes(env.CONTACT_PRIVATE_TO_EMAIL));
+
+  const assessment = route(env, async () => Response.json({ id: 'accepted-message' }));
+  assert.equal((await assessment.submit({ ...valid, formType: 'technology-assessment' })).status, 200);
+  assert.deepEqual(JSON.parse(assessment.calls[0].options.body).to, ['team@example.test']);
+});

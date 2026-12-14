@@ -145,12 +145,16 @@ export async function POST(request: Request) {
 
   // A failed courtesy reply must not invite resubmission after intake succeeded.
   try {
-    await sendAutoReply(lead);
+    if (!privateContactRecipient(lead)) await sendAutoReply(lead);
   } catch {
     console.error("contact.autoreply_unconfirmed");
   }
 
   return NextResponse.json({ ok: true });
+}
+
+function privateContactRecipient(lead: Lead): string | undefined {
+  return lead.formType === "contact" ? process.env.CONTACT_PRIVATE_TO_EMAIL?.trim() : undefined;
 }
 
 type LeadScore = { score: number; rating: "Hot" | "Warm" | "Cool" };
@@ -215,8 +219,7 @@ function scoreLead(lead: Lead): LeadScore {
  */
 async function sendEmailNotification(lead: Lead, score: LeadScore): Promise<boolean> {
   const apiKey = process.env.RESEND_API_KEY;
-  const to = (lead.formType === "contact" ? process.env.CONTACT_PRIVATE_TO_EMAIL?.trim() : undefined)
-    || process.env.CONTACT_TO_EMAIL;
+  const to = privateContactRecipient(lead) || process.env.CONTACT_TO_EMAIL;
   const from = process.env.CONTACT_FROM_EMAIL;
   if (!apiKey || !to || !from) return false;
 

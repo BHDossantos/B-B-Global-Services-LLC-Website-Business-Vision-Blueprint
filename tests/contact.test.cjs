@@ -10,17 +10,30 @@ const source = fs.readFileSync('app/api/contact/route.ts', 'utf8');
 const compiled = ts.transpileModule(source, {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
 }).outputText;
+const rateLimitSource = ts.transpileModule(fs.readFileSync('lib/rateLimit.ts', 'utf8'), {
+  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
+}).outputText;
+
+/** A fresh copy of the real rate limiter, so counters never leak between tests. */
+function loadRateLimit() {
+  const exports = {};
+  vm.runInNewContext(rateLimitSource, { exports, Date, Map });
+  return exports;
+}
+
 const valid = { name: 'Test Visitor', email: 'visitor@example.test', message: 'A private request' };
 const emailEnv = { RESEND_API_KEY: 'test-key', CONTACT_FROM_EMAIL: 'from@example.test', CONTACT_TO_EMAIL: 'team@example.test' };
 
 function route(env = {}, transport = async () => { throw Error('unexpected transport'); }) {
   const calls = [], logs = [];
   const exports = {};
+  const rateLimit = loadRateLimit();
   vm.runInNewContext(compiled, {
     exports,
     require(name) {
       if (name === 'next/server') return require('next/server');
       if (name === '@/lib/siteConfig') return { siteConfig: { email: 'public@example.test', url: 'https://example.test' } };
+      if (name === '@/lib/rateLimit') return rateLimit;
       throw Error(`Unexpected import: ${name}`);
     },
     process: { env },
@@ -34,8 +47,8 @@ function route(env = {}, transport = async () => { throw Error('unexpected trans
   });
   return {
     calls, logs,
-    submit: (body = valid) => exports.POST(new Request('https://example.test/api/contact', {
-      method: 'POST', body: JSON.stringify(body), headers: { 'Content-Type': 'application/json' },
+    submit: (body = valid, headers = {}) => exports.POST(new Request('https://example.test/api/contact', {
+      method: 'POST', body: JSON.stringify(body), headers: { 'Content-Type': 'application/json', ...headers },
     })),
   };
 }
@@ -180,4 +193,32 @@ test('invalid webhook cannot undo accepted team email', async () => {
   assert.equal((await r.submit()).status, 200);
   assert.equal(r.calls.length, 2);
   assert.ok(r.calls.every(c => c.url === 'https://api.resend.com/emails'));
+});
+
+test('repeated submissions from one IP are refused with 429 before any email is sent', async () => {
+  const r = route(emailEnv, async () => Response.json({ id: 'accepted-message' }));
+  const ip = { 'x-forwarded-for': '203.0.113.7, 10.0.0.1' };
+  for (let i = 0; i < 5; i++) assert.equal((await r.submit(valid, ip)).status, 200);
+  const sentBefore = r.calls.length;
+  const blocked = await r.submit(valid, ip);
+  assert.equal(blocked.status, 429);
+  assert.ok((await blocked.json()).error);
+  assert.equal(r.calls.length, sentBefore, 'a refused request must not reach Resend');
+  // A different visitor is unaffected.
+  assert.equal((await r.submit(valid, { 'x-forwarded-for': '198.51.100.4' })).status, 200);
+});
+
+test('private contact recipient overrides legacy config only for contact lead notifications', async () => {
+  const env = { ...emailEnv, CONTACT_PRIVATE_TO_EMAIL: 'private@example.test' };
+  const contact = route(env, async () => Response.json({ id: 'accepted-message' }));
+  assert.equal((await contact.submit()).status, 200);
+  const team = JSON.parse(contact.calls[0].options.body);
+  assert.deepEqual(team.to, ['private@example.test']);
+  assert.equal(team.reply_to, valid.email);
+  assert.equal(contact.calls.length, 1, 'private contact must not email the visitor');
+
+  const assessment = route(env, async () => Response.json({ id: 'accepted-message' }));
+  assert.equal((await assessment.submit({ ...valid, formType: 'technology-assessment' })).status, 200);
+  assert.deepEqual(JSON.parse(assessment.calls[0].options.body).to, ['team@example.test']);
+  assert.deepEqual(JSON.parse(assessment.calls[1].options.body).to, [valid.email]);
 });

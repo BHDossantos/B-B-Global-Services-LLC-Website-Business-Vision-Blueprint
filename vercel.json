@@ -2,7 +2,8 @@
   "git": {
     "deploymentEnabled": {
       "codex/contact-intake-safety-20261105": false,
-      "fix/bnb-secure-intake-20261119": false
+      "fix/bnb-secure-intake-20261119": false,
+      "fix/bnb-public-contact-form-20261214": false
     }
   }
 }

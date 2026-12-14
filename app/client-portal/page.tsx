@@ -26,7 +26,7 @@ export default function ClientPortalPage() {
         title="Your Engagement, in One Place"
         description="A secure portal for project status, deliverables, support tickets, and reporting is on our roadmap. Existing clients: reach out and we'll get you what you need right away."
       >
-        <Button href={`mailto:${siteConfig.email}?subject=Client%20Support`} external>
+        <Button href="/contact">
           Contact Your Team
         </Button>
       </PageHeader>
@@ -53,8 +53,8 @@ export default function ClientPortalPage() {
             status, deliverables, and support.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Button href={`mailto:${siteConfig.email}`} external>
-              Email Support
+            <Button href="/contact">
+              Contact Support
             </Button>
             <Button href={`tel:${siteConfig.phone.replace(/[^+\d]/g, "")}`} variant="ghost" external>
               Call {siteConfig.phone}

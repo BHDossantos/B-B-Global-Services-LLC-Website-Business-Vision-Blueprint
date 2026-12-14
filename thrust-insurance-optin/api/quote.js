@@ -37,14 +37,22 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: "Method not allowed." });
   }
 
-  const data = typeof req.body === "string" ? JSON.parse(req.body || "{}") : req.body || {};
+  let data;
+  try {
+    data = typeof req.body === "string" ? JSON.parse(req.body || "{}") : req.body || {};
+  } catch {
+    return res.status(400).json({ error: "Invalid request body." });
+  }
+  if (!data || typeof data !== "object" || Array.isArray(data)) {
+    return res.status(400).json({ error: "Invalid request body." });
+  }
 
   // Honeypot: accept silently so bots don't learn anything.
   if (data.website) return res.status(200).json({ ok: true });
 
-  const name = (data.name || "").trim();
-  const email = (data.email || "").trim();
-  const phone = (data.phone || "").trim();
+  const name = field(data.name, 200);
+  const email = field(data.email, 320);
+  const phone = field(data.phone, 40);
 
   if (!name || !EMAIL_RE.test(email) || !phone) {
     return res.status(422).json({ error: "Name, a valid email, and phone number are required." });
@@ -54,8 +62,8 @@ export default async function handler(req, res) {
     name,
     email,
     phone,
-    quoteType: (data.quoteType || "").trim(),
-    message: (data.message || "").trim(),
+    quoteType: field(data.quoteType),
+    message: field(data.message, 5000),
     // Contractor form (contractors.html); empty for the general form.
     business: field(data.business),
     trade: field(data.trade),
@@ -71,7 +79,7 @@ export default async function handler(req, res) {
     renewalDate: isoDate(data.renewalDate),
     coiNeededBy: isoDate(data.coiNeededBy),
     smsConsent: data.smsConsent === true,
-    consentText: (data.consentText || "").trim(),
+    consentText: field(data.consentText, 2000),
     submittedAt: new Date().toISOString(),
     // Useful if a consent record is ever challenged.
     ip:
@@ -86,10 +94,12 @@ export default async function handler(req, res) {
   const from = process.env.QUOTE_FROM_EMAIL;
 
   if (!apiKey || !to || !from) {
-    // Never fail the visitor because of our configuration. Log so the lead is
-    // recoverable from function logs.
-    console.error("Quote request received but email is not configured:", lead);
-    return res.status(200).json({ ok: true });
+    // Don't tell the visitor we have their request when nothing can deliver
+    // it, and never write the lead (name, email, phone, IP) to logs.
+    console.error("quote.email_not_configured");
+    return res.status(503).json({
+      error: "We couldn't send your request right now. Please call or text us instead.",
+    });
   }
 
   const rows = [
@@ -141,10 +151,13 @@ export default async function handler(req, res) {
         html,
       }),
     });
-    if (!r.ok) throw new Error(`Resend ${r.status}: ${await r.text()}`);
+    if (!r.ok) throw new Error(`Resend ${r.status}`);
   } catch (err) {
-    // Log the full lead so nothing is lost if delivery fails.
-    console.error("Quote email failed:", err, lead);
+    // Log only the failure, never the lead or the provider's response body.
+    console.error("quote.email_failed", err instanceof Error ? err.message : "unknown");
+    return res.status(503).json({
+      error: "We couldn't send your request right now. Please call or text us instead.",
+    });
   }
 
   if (process.env.SEND_REQUESTER_CONFIRMATION === "1") {
@@ -168,10 +181,10 @@ export default async function handler(req, res) {
           html: confirmation,
         }),
       });
-      if (!r.ok) throw new Error(`Resend ${r.status}: ${await r.text()}`);
+      if (!r.ok) throw new Error(`Resend ${r.status}`);
     } catch (err) {
       // The lead itself was already handled above; only the courtesy note failed.
-      console.error("Requester confirmation failed:", err);
+      console.error("quote.confirmation_failed", err instanceof Error ? err.message : "unknown");
     }
   }
 

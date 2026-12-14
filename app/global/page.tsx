@@ -100,7 +100,7 @@ export default function GlobalPage() {
         </div>
         <p className="mt-8 text-sm text-navy-500">
           Don&apos;t see your region? We work with clients worldwide — {" "}
-          <a href={`mailto:${siteConfig.email}`} className="font-medium text-accent-600 hover:text-accent-700">
+          <a href="/contact" className="font-medium text-accent-600 hover:text-accent-700">
             tell us where you are
           </a>
           .

@@ -45,7 +45,6 @@ export default async function LocationPage({
     description: loc.description,
     url: `${siteConfig.url}/locations/${loc.slug}`,
     areaServed: { "@type": "AdministrativeArea", name: `${loc.city}, ${loc.region}` },
-    email: siteConfig.email,
     telephone: siteConfig.phone,
   };
 

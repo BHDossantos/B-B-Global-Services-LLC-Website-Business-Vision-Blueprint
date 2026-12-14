@@ -9,6 +9,7 @@ import type { Messages } from "@/lib/i18n/messages/en";
 // Submitted option VALUES stay in English so lead scoring, CRM fields, and
 // notification emails remain stable across locales; only labels translate.
 const services = [
+  "€750 Cloud Cost and Reliability Check",
   "Strategy & Advisory",
   "Application & Product Development",
   "Cloud, DevOps & Platform Engineering",
@@ -18,12 +19,15 @@ const services = [
   "Not sure yet",
 ];
 
+// Every priced offer is in euros, so budgets are too. "Under €5,000" covers
+// the €750 check and the €4,500 sprint.
 const budgets = [
-  "Under $10,000",
-  "$10,000–$25,000",
-  "$25,000–$100,000",
-  "$100,000–$250,000",
-  "$250,000+",
+  "Under €5,000",
+  "€5,000–€10,000",
+  "€10,000–€25,000",
+  "€25,000–€100,000",
+  "€100,000–€250,000",
+  "€250,000+",
   "Monthly managed services",
 ];
 

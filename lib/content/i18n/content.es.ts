@@ -291,7 +291,7 @@ export const esContent: ContentOverlay = {
     ],
     engagementOffers: [
       {
-        name: "Diagnóstico Tecnológico",
+        name: "Revisión Tecnológica y Hoja de Ruta a 90 Días",
         tagline: "Una revisión rápida de alcance fijo y una hoja de ruta de 90 días.",
         includes: [
           "Revisión del estado actual",

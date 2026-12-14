@@ -3,7 +3,6 @@ import { PageHeader } from "@/components/PageHeader";
 import { Section, SectionHeading, Button, Card } from "@/components/ui";
 import { CTABanner } from "@/components/CTABanner";
 import { Icon } from "@/components/Icon";
-import { siteConfig } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
   title: "Partners",
@@ -42,7 +41,7 @@ export default function PartnersPage() {
         title="Better Outcomes, Together"
         description="We collaborate with referral partners, technology vendors, and providers to deliver enterprise-grade technology to mid-market businesses."
       >
-        <Button href={`mailto:${siteConfig.email}?subject=Partnership%20Inquiry`} external>
+        <Button href="/contact">
           Become a Partner
         </Button>
       </PageHeader>

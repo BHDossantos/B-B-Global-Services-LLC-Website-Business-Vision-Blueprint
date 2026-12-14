@@ -415,6 +415,7 @@ export const it: Widen<Messages> = {
     // Display labels for select options. The submitted values stay in English
     // (see ContactForm) so lead scoring and CRM fields remain stable.
     services: [
+      "Check su costi cloud e affidabilità (€750)",
       "Strategia e advisory",
       "Sviluppo di applicazioni e prodotti",
       "Cloud, DevOps e platform engineering",
@@ -424,11 +425,12 @@ export const it: Widen<Messages> = {
       "Non lo so ancora",
     ],
     budgets: [
-      "Meno di $10.000",
-      "$10.000–$25.000",
-      "$25.000–$100.000",
-      "$100.000–$250.000",
-      "Oltre $250.000",
+      "Meno di 5.000 €",
+      "5.000 €–10.000 €",
+      "10.000 €–25.000 €",
+      "25.000 €–100.000 €",
+      "100.000 €–250.000 €",
+      "Oltre 250.000 €",
       "Managed services mensili",
     ],
     timelines: ["Subito", "1–3 mesi", "3–6 mesi", "Oltre 6 mesi", "Sto solo esplorando"],

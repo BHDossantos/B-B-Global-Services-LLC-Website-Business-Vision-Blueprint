@@ -420,6 +420,7 @@ export const es: Widen<Messages> = {
     // enviados permanecen en inglés (ver ContactForm) para que el lead scoring
     // y los campos del CRM se mantengan estables.
     services: [
+      "Revisión de costes cloud y fiabilidad (€750)",
       "Estrategia y Asesoría",
       "Desarrollo de Aplicaciones y Productos",
       "Cloud, DevOps e Ingeniería de Plataformas",
@@ -429,11 +430,12 @@ export const es: Widen<Messages> = {
       "Aún no estoy seguro",
     ],
     budgets: [
-      "Menos de $10,000",
-      "$10,000–$25,000",
-      "$25,000–$100,000",
-      "$100,000–$250,000",
-      "Más de $250,000",
+      "Menos de 5.000 €",
+      "5.000 €–10.000 €",
+      "10.000 €–25.000 €",
+      "25.000 €–100.000 €",
+      "100.000 €–250.000 €",
+      "Más de 250.000 €",
       "Servicios gestionados mensuales",
     ],
     timelines: ["De inmediato", "1–3 meses", "3–6 meses", "Más de 6 meses", "Solo explorando"],

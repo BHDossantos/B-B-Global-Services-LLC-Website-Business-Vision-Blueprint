@@ -5,6 +5,13 @@ import { useRouter } from "next/navigation";
 import { locales, localeNames, localeShort, type Locale } from "@/lib/i18n/config";
 import { cn } from "./ui";
 
+// Writes the locale cookie the middleware reads. Kept outside the component so
+// the React Compiler lint (react-hooks/immutability) doesn't treat the
+// document.cookie write as mutating a value captured during render.
+function rememberLocale(loc: Locale) {
+  document.cookie = `NEXT_LOCALE=${loc}; path=/; max-age=${60 * 60 * 24 * 365}; samesite=lax`;
+}
+
 export function LanguageSwitcher({
   current,
   light = false,
@@ -25,7 +32,7 @@ export function LanguageSwitcher({
   }, []);
 
   function choose(loc: Locale) {
-    document.cookie = `NEXT_LOCALE=${loc}; path=/; max-age=${60 * 60 * 24 * 365}; samesite=lax`;
+    rememberLocale(loc);
     setOpen(false);
     router.refresh();
   }

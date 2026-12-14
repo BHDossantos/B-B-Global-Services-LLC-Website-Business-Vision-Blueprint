@@ -55,7 +55,7 @@ export default function CapabilityStatementPage() {
               </div>
             </div>
             <div className="text-right text-xs leading-relaxed text-navy-600">
-              <p className="font-semibold text-navy-900">{siteConfig.email}</p>
+              <p className="font-semibold text-navy-900"><a href="/contact">{siteConfig.url.replace("https://", "")}/contact</a></p>
               <p>{siteConfig.phone} (US) · {siteConfig.phoneIt} (IT)</p>
               <p>HQ: {siteConfig.headquarters} · Global delivery</p>
               <p>{siteConfig.url.replace("https://", "")}</p>
@@ -179,7 +179,7 @@ export default function CapabilityStatementPage() {
               {siteConfig.name} — {siteConfig.tagline}
             </p>
             <p className="mt-1">
-              {siteConfig.email} · {siteConfig.phone} ·{" "}
+              <a href="/contact">Contact form</a> · {siteConfig.phone} ·{" "}
               {siteConfig.url.replace("https://", "")}
             </p>
           </footer>

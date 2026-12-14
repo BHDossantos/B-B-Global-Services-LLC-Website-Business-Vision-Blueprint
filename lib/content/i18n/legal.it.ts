@@ -50,13 +50,13 @@ Il Sito utilizza cookie e tecnologie simili per funzionalità e analytics. Puoi 
 
 ## Marketing e comunicazioni commerciali
 
-Se ti contattiamo con email commerciali o di marketing, ogni messaggio include un modo chiaro per rinunciare. Puoi annullare l'iscrizione in qualsiasi momento usando il link nelle nostre email, visitando ${siteConfig.url}/unsubscribe o scrivendoci a ${siteConfig.email}. Diamo seguito tempestivamente alle richieste di rinuncia e manteniamo una lista di esclusione per evitare ulteriori contatti.
+Se ti contattiamo con email commerciali o di marketing, ogni messaggio include un modo chiaro per rinunciare. Puoi annullare l'iscrizione in qualsiasi momento usando il link nelle nostre email, visitando ${siteConfig.url}/unsubscribe. Diamo seguito tempestivamente alle richieste di rinuncia e manteniamo una lista di esclusione per evitare ulteriori contatti.
 
 ## SMS/Messaggi di testo
 
 SMS/Messaggi di testo: B&B Global Services LLC non vende, noleggia né condivide con terzi le informazioni di opt-in mobile o il consenso agli SMS per finalità di marketing. I numeri di telefono raccolti sono utilizzati esclusivamente per contattarti in merito al tuo preventivo o alla tua richiesta assicurativa. La frequenza dei messaggi varia; possono essere applicate tariffe per messaggi e dati. Rispondi STOP per annullare l'iscrizione o HELP per assistenza.
 
-Quando invii il nostro modulo di richiesta di preventivo assicurativo o un altro modulo del Sito e fornisci il tuo numero di telefono, accetti l'informativa di consenso mostrata insieme a quel modulo e potremo contattarti tramite chiamata o messaggio di testo in merito alla tua richiesta — ad esempio per confermare dei dettagli, dare seguito al tuo preventivo o fissare una call. Il consenso a ricevere messaggi di testo non è una condizione per alcun acquisto. Puoi annullare l'iscrizione ai messaggi di testo in qualsiasi momento rispondendo STOP a qualsiasi messaggio; rispondi HELP per assistenza oppure contattaci a ${siteConfig.email} o ${siteConfig.phone}. Registriamo la data, l'ora e il testo esatto dell'informativa che hai accettato come prova del consenso.
+Quando invii il nostro modulo di richiesta di preventivo assicurativo o un altro modulo del Sito e fornisci il tuo numero di telefono, accetti l'informativa di consenso mostrata insieme a quel modulo e potremo contattarti tramite chiamata o messaggio di testo in merito alla tua richiesta — ad esempio per confermare dei dettagli, dare seguito al tuo preventivo o fissare una call. Il consenso a ricevere messaggi di testo non è una condizione per alcun acquisto. Puoi annullare l'iscrizione ai messaggi di testo in qualsiasi momento rispondendo STOP a qualsiasi messaggio; rispondi HELP per assistenza oppure contattaci a ${siteConfig.url}/contact o ${siteConfig.phone}. Registriamo la data, l'ora e il testo esatto dell'informativa che hai accettato come prova del consenso.
 
 ## Conservazione dei dati
 
@@ -64,7 +64,7 @@ Conserviamo le informazioni personali per il tempo necessario a realizzare le fi
 
 ## I tuoi diritti e le tue scelte
 
-A seconda di dove vivi, potresti avere il diritto di accedere alle tue informazioni personali, correggerle, cancellarle o limitarne il trattamento, di opporti a determinati trattamenti, alla portabilità dei dati e di revocare il consenso. I residenti in California possono avere diritti ai sensi del CCPA/CPRA, tra cui il diritto di conoscere, cancellare e rinunciare alla "vendita" o alla "condivisione" (non vendiamo informazioni personali). Per esercitare qualsiasi diritto, contattaci a ${siteConfig.email}. Risponderemo in conformità alla legge applicabile e potremmo dover verificare la tua identità.
+A seconda di dove vivi, potresti avere il diritto di accedere alle tue informazioni personali, correggerle, cancellarle o limitarne il trattamento, di opporti a determinati trattamenti, alla portabilità dei dati e di revocare il consenso. I residenti in California possono avere diritti ai sensi del CCPA/CPRA, tra cui il diritto di conoscere, cancellare e rinunciare alla "vendita" o alla "condivisione" (non vendiamo informazioni personali). Per esercitare qualsiasi diritto, contattaci a ${siteConfig.url}/contact. Risponderemo in conformità alla legge applicabile e potremmo dover verificare la tua identità.
 
 ## Trasferimenti internazionali
 
@@ -84,7 +84,7 @@ Potremmo aggiornare questa Informativa di tanto in tanto. Aggiorneremo la "Data 
 
 ## Contattaci
 
-Domande su questa Informativa o sulle tue informazioni? Contattaci a **${siteConfig.email}** oppure al ${siteConfig.phone} (US) / ${siteConfig.phoneIt} (IT). ${siteConfig.name}, ${siteConfig.headquarters}.`;
+Domande su questa Informativa o sulle tue informazioni? Contattaci a ${siteConfig.url}/contact oppure al ${siteConfig.phone} (US) / ${siteConfig.phoneIt} (IT). ${siteConfig.name}, ${siteConfig.headquarters}.`;
 
 const termsOfService = `> **Nota:** Questa è una traduzione di cortesia dei Termini di servizio: in caso di qualsiasi discrepanza prevale la versione inglese pubblicata su /terms. I presenti Termini sono inoltre un modello generale fornito per comodità e non costituiscono consulenza legale: prima di farvi affidamento, fateli esaminare da un legale qualificato e adattare alla vostra attività.
 
@@ -121,7 +121,7 @@ Fornendo il tuo numero di telefono tramite il Sito (ad esempio nel nostro modulo
 
 - **La frequenza dei messaggi varia** in base alla tua richiesta e alle tue interazioni con noi.
 - **Possono essere applicate tariffe per messaggi e dati**, secondo il piano del tuo operatore mobile.
-- **Annulla l'iscrizione in qualsiasi momento** rispondendo STOP a qualsiasi messaggio; confermeremo l'annullamento e non invieremo altri messaggi. Rispondi HELP per assistenza oppure contattaci a ${siteConfig.email} o ${siteConfig.phone}.
+- **Annulla l'iscrizione in qualsiasi momento** rispondendo STOP a qualsiasi messaggio; confermeremo l'annullamento e non invieremo altri messaggi. Rispondi HELP per assistenza oppure contattaci a ${siteConfig.url}/contact o ${siteConfig.phone}.
 - **Gli operatori telefonici non sono responsabili per messaggi ritardati o non consegnati.** La consegna dipende dal tuo operatore mobile e dalle condizioni di rete e non possiamo garantire che un messaggio venga consegnato o consegnato in tempo.
 - Le informazioni di opt-in mobile e il consenso agli SMS non vengono venduti, noleggiati né condivisi con terzi per finalità di marketing. Consulta la nostra Informativa sulla privacy per i dettagli.
 
@@ -153,7 +153,7 @@ Potremmo aggiornare questi Termini di tanto in tanto. Le modifiche hanno effetto
 
 ## Contattaci
 
-Domande su questi Termini? Contattaci a **${siteConfig.email}** oppure al ${siteConfig.phone} (US) / ${siteConfig.phoneIt} (IT). ${siteConfig.name}, ${siteConfig.headquarters}.`;
+Domande su questi Termini? Contattaci a ${siteConfig.url}/contact oppure al ${siteConfig.phone} (US) / ${siteConfig.phoneIt} (IT). ${siteConfig.name}, ${siteConfig.headquarters}.`;
 
 export const legalIt: { privacyPolicy?: string; termsOfService?: string } = {
   privacyPolicy,

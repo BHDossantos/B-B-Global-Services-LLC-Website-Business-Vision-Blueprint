@@ -57,8 +57,8 @@ export async function Footer({ m }: { m: Messages }) {
               {siteConfig.positioning}
             </p>
             <div className="mt-5 space-y-1 text-sm">
-              <a href={`mailto:${siteConfig.email}`} className="block hover:text-accent-400">
-                {siteConfig.email}
+              <a href="/contact" className="block hover:text-accent-400">
+                Contact form
               </a>
               <a href={`tel:${siteConfig.phone.replace(/[^+\d]/g, "")}`} className="block hover:text-accent-400">
                 {siteConfig.phone} <span className="text-navy-500">(US)</span>

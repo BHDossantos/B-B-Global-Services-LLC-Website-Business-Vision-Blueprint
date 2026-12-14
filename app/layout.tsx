@@ -79,7 +79,6 @@ const jsonLd = {
   name: siteConfig.name,
   description: siteConfig.positioning,
   url: siteConfig.url,
-  email: siteConfig.email,
   telephone: siteConfig.phone,
   contactPoint: [
     { "@type": "ContactPoint", telephone: siteConfig.phone, areaServed: "US", contactType: "sales" },

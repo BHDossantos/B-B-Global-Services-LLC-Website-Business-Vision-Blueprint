@@ -52,13 +52,13 @@ The Site uses cookies and similar technologies for functionality and analytics. 
 
 ## Marketing and Outreach
 
-If we contact you with sales or marketing email, every message includes a clear way to opt out. You can unsubscribe at any time using the link in our emails, by visiting ${siteConfig.url}/unsubscribe, or by emailing us at ${siteConfig.email}. We honor opt-out requests promptly and maintain a suppression list to prevent further contact.
+If we contact you with sales or marketing email, every message includes a clear way to opt out. You can unsubscribe at any time using the link in our emails, by visiting ${siteConfig.url}/unsubscribe. We honor opt-out requests promptly and maintain a suppression list to prevent further contact.
 
 ## SMS/Text Messaging
 
 SMS/Text Messaging: B&B Global Services LLC does not sell, rent, or share mobile opt-in information or SMS consent with any third parties for marketing purposes. Phone numbers collected are used solely to contact you about your insurance quote/request. Message frequency varies; message and data rates may apply. Reply STOP to opt out, HELP for help.
 
-When you submit our insurance quote request form or another form on the Site and provide your phone number, you agree to the consent disclosure shown with that form, and we may contact you by phone call or text message about your request — for example to confirm details, follow up on your quote, or schedule a call. Consent to receive text messages is not a condition of any purchase. You can opt out of text messages at any time by replying STOP to any message; reply HELP for help, or contact us at ${siteConfig.email} or ${siteConfig.phone}. We record the date, time, and exact disclosure text you agreed to as our record of consent.
+When you submit our insurance quote request form or another form on the Site and provide your phone number, you agree to the consent disclosure shown with that form, and we may contact you by phone call or text message about your request — for example to confirm details, follow up on your quote, or schedule a call. Consent to receive text messages is not a condition of any purchase. You can opt out of text messages at any time by replying STOP to any message; reply HELP for help, or contact us at ${siteConfig.url}/contact or ${siteConfig.phone}. We record the date, time, and exact disclosure text you agreed to as our record of consent.
 
 ## Data Retention
 
@@ -66,7 +66,7 @@ We retain personal information for as long as needed to fulfill the purposes des
 
 ## Your Rights and Choices
 
-Depending on where you live, you may have rights to access, correct, delete, or restrict the processing of your personal information, to object to certain processing, to data portability, and to withdraw consent. California residents may have rights under the CCPA/CPRA, including the right to know, delete, and opt out of "sale" or "sharing" (we do not sell personal information). To exercise any right, contact us at ${siteConfig.email}. We will respond consistent with applicable law and may need to verify your identity.
+Depending on where you live, you may have rights to access, correct, delete, or restrict the processing of your personal information, to object to certain processing, to data portability, and to withdraw consent. California residents may have rights under the CCPA/CPRA, including the right to know, delete, and opt out of "sale" or "sharing" (we do not sell personal information). To exercise any right, contact us at ${siteConfig.url}/contact. We will respond consistent with applicable law and may need to verify your identity.
 
 ## International Transfers
 
@@ -86,7 +86,7 @@ We may update this Policy from time to time. We will revise the "Effective date"
 
 ## Contact Us
 
-Questions about this Policy or your information? Contact us at **${siteConfig.email}** or ${siteConfig.phone} (US) / ${siteConfig.phoneIt} (IT). ${siteConfig.name}, ${siteConfig.headquarters}.`;
+Questions about this Policy or your information? Contact us at ${siteConfig.url}/contact or ${siteConfig.phone} (US) / ${siteConfig.phoneIt} (IT). ${siteConfig.name}, ${siteConfig.headquarters}.`;
 
 export const termsOfService = `> **Note:** These Terms of Service are a general template provided for convenience. They are not legal advice. Please have them reviewed by qualified counsel and tailored to your business before relying on them.
 
@@ -123,7 +123,7 @@ By providing your phone number through the Site (for example, on our insurance q
 
 - **Message frequency varies** depending on your request and your interactions with us.
 - **Msg & data rates may apply** according to your mobile carrier's plan.
-- **Opt out at any time** by replying STOP to any message; we will confirm your opt-out and send no further texts. Reply HELP for help, or contact us at ${siteConfig.email} or ${siteConfig.phone}.
+- **Opt out at any time** by replying STOP to any message; we will confirm your opt-out and send no further texts. Reply HELP for help, or contact us at ${siteConfig.url}/contact or ${siteConfig.phone}.
 - **Carriers are not liable for delayed or undelivered messages.** Delivery depends on your mobile carrier and network conditions, and we cannot guarantee that any message will be delivered or delivered on time.
 - Mobile opt-in information and SMS consent are not sold, rented, or shared with third parties for marketing purposes. See our Privacy Policy for details.
 
@@ -155,4 +155,4 @@ We may update these Terms from time to time. Changes are effective when posted, 
 
 ## Contact Us
 
-Questions about these Terms? Contact us at **${siteConfig.email}** or ${siteConfig.phone} (US) / ${siteConfig.phoneIt} (IT). ${siteConfig.name}, ${siteConfig.headquarters}.`;
+Questions about these Terms? Contact us at ${siteConfig.url}/contact or ${siteConfig.phone} (US) / ${siteConfig.phoneIt} (IT). ${siteConfig.name}, ${siteConfig.headquarters}.`;

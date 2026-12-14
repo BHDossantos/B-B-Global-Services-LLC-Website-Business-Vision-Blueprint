@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { siteConfig } from "@/lib/siteConfig";
+import { rateLimited } from "@/lib/rateLimit";
 
 export const runtime = "nodejs";
 
@@ -43,7 +44,18 @@ type Lead = {
   submittedAt: string;
 };
 
+/** Best-effort per-IP limit: 5 submissions per 10 minutes per instance. */
+const CONTACT_LIMIT = 5;
+const CONTACT_WINDOW_MS = 10 * 60 * 1000;
+
 export async function POST(request: Request) {
+  if (rateLimited(request, "contact", CONTACT_LIMIT, CONTACT_WINDOW_MS)) {
+    return NextResponse.json(
+      { error: "Too many requests. Please wait a few minutes and try again." },
+      { status: 429, headers: { "Retry-After": "600" } }
+    );
+  }
+
   let data: ContactPayload;
   try {
     const body: unknown = await request.json();

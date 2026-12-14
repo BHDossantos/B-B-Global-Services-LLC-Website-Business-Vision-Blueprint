@@ -1,8 +1,13 @@
 import { NextResponse } from "next/server";
+import { rateLimited } from "@/lib/rateLimit";
 
 export const runtime = "nodejs";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/** Best-effort per-IP limit: 5 sign-ups per 10 minutes per instance. */
+const SUBSCRIBE_LIMIT = 5;
+const SUBSCRIBE_WINDOW_MS = 10 * 60 * 1000;
 
 /**
  * Lightweight newsletter / top-of-funnel capture. Validates the email and
@@ -10,6 +15,13 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
  * visitor is lost. All integrations are optional (see .env.example).
  */
 export async function POST(request: Request) {
+  if (rateLimited(request, "subscribe", SUBSCRIBE_LIMIT, SUBSCRIBE_WINDOW_MS)) {
+    return NextResponse.json(
+      { error: "Too many requests. Please wait a few minutes and try again." },
+      { status: 429, headers: { "Retry-After": "600" } }
+    );
+  }
+
   let data: { email?: string; source?: string; company_website?: string };
   try {
     data = await request.json();

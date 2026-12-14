@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { siteConfig } from "@/lib/siteConfig";
+import { rateLimited } from "@/lib/rateLimit";
 
 export const runtime = "nodejs";
 
@@ -43,7 +44,18 @@ type Lead = {
   submittedAt: string;
 };
 
+/** Best-effort per-IP limit: 5 submissions per 10 minutes per instance. */
+const CONTACT_LIMIT = 5;
+const CONTACT_WINDOW_MS = 10 * 60 * 1000;
+
 export async function POST(request: Request) {
+  if (rateLimited(request, "contact", CONTACT_LIMIT, CONTACT_WINDOW_MS)) {
+    return NextResponse.json(
+      { error: "Too many requests. Please wait a few minutes and try again." },
+      { status: 429, headers: { "Retry-After": "600" } }
+    );
+  }
+
   let data: ContactPayload;
   try {
     const body: unknown = await request.json();
@@ -152,12 +164,19 @@ function scoreLead(lead: Lead): LeadScore {
   let score = 0;
 
   const budgetPoints: Record<string, number> = {
+    "Under €5,000": 5,
+    "€5,000–€10,000": 10,
+    "€10,000–€25,000": 15,
+    "€25,000–€100,000": 30,
+    "€100,000–€250,000": 40,
+    "€250,000+": 50,
+    "Monthly managed services": 35,
+    // Earlier dollar options, still accepted from pages cached before the switch.
     "Under $10,000": 5,
     "$10,000–$25,000": 15,
     "$25,000–$100,000": 30,
     "$100,000–$250,000": 40,
     "$250,000+": 50,
-    "Monthly managed services": 35,
   };
   score += budgetPoints[lead.budget] ?? 0;
 
@@ -192,8 +211,7 @@ function scoreLead(lead: Lead): LeadScore {
 /**
  * Email notification via Resend (https://resend.com). Sends to the team and
  * sets reply-to so a reply goes straight back to the prospect.
- * Requires RESEND_API_KEY, CONTACT_FROM_EMAIL, and an email destination.
- * CONTACT_PRIVATE_TO_EMAIL overrides CONTACT_TO_EMAIL for the contact form only.
+ * Requires: RESEND_API_KEY, CONTACT_TO_EMAIL, CONTACT_FROM_EMAIL.
  */
 async function sendEmailNotification(lead: Lead, score: LeadScore): Promise<boolean> {
   const apiKey = process.env.RESEND_API_KEY;
@@ -382,11 +400,22 @@ async function postToWebhook(
   const webhook = process.env.CONTACT_WEBHOOK_URL;
   if (!webhook) return false;
 
+  // Lead payloads contain personal details. Reject insecure/malformed receiver
+  // configuration before any network request; never put credentials in a URL.
+  const destination = new URL(webhook);
+  if (destination.protocol !== "https:" || destination.username ||
+      destination.password || destination.hash) {
+    throw new Error("Invalid webhook destination");
+  }
+  const token = process.env.CONTACT_WEBHOOK_TOKEN?.trim();
+  const headers: Record<string, string> = { "Content-Type": "application/json" };
+  if (token) headers.Authorization = `Bearer ${token}`;
+
   const res = await fetch(webhook, {
     method: "POST",
     signal: AbortSignal.timeout(4000),
     redirect: "error",
-    headers: { "Content-Type": "application/json" },
+    headers,
     body: JSON.stringify(lead),
   });
   if (!res.ok) {

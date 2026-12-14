@@ -145,12 +145,16 @@ export async function POST(request: Request) {
 
   // A failed courtesy reply must not invite resubmission after intake succeeded.
   try {
-    await sendAutoReply(lead);
+    if (!privateContactRecipient(lead)) await sendAutoReply(lead);
   } catch {
     console.error("contact.autoreply_unconfirmed");
   }
 
   return NextResponse.json({ ok: true });
+}
+
+function privateContactRecipient(lead: Lead): string | undefined {
+  return lead.formType === "contact" ? process.env.CONTACT_PRIVATE_TO_EMAIL?.trim() : undefined;
 }
 
 type LeadScore = { score: number; rating: "Hot" | "Warm" | "Cool" };
@@ -215,7 +219,7 @@ function scoreLead(lead: Lead): LeadScore {
  */
 async function sendEmailNotification(lead: Lead, score: LeadScore): Promise<boolean> {
   const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.CONTACT_TO_EMAIL;
+  const to = privateContactRecipient(lead) || process.env.CONTACT_TO_EMAIL;
   const from = process.env.CONTACT_FROM_EMAIL;
   if (!apiKey || !to || !from) return false;
 
@@ -307,9 +311,7 @@ async function sendEmailNotification(lead: Lead, score: LeadScore): Promise<bool
 async function sendAutoReply(lead: Lead): Promise<boolean> {
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.CONTACT_FROM_EMAIL;
-  // Replies from prospects go to the PUBLIC address, never the private
-  // delivery inbox (CONTACT_TO_EMAIL), so the personal email stays hidden.
-  const replyTo = siteConfig.email;
+  // Keep the private delivery inbox out of prospect-facing email headers.
   if (!apiKey || !from) return false;
 
   const firstName = lead.name.split(" ")[0] || "there";
@@ -338,7 +340,6 @@ async function sendAutoReply(lead: Lead): Promise<boolean> {
     body: JSON.stringify({
       from,
       to: [lead.email],
-      reply_to: replyTo,
       subject: "We received your message — B&B Global Services",
       html,
     }),

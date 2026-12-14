@@ -7,7 +7,6 @@ export const siteConfig = {
   positioning:
     "B&B Global Services helps organizations worldwide design, build, secure, deploy, operate, and support technology solutions from idea to long-term operations.",
   url: "https://bnbglobal.net",
-  email: "hello@bnbglobal.net",
   phone: "+1 (603) 930-8272",
   phoneIt: "+39 331 470 8304",
   // Where every "Book a Consultation" action goes. Until a real Calendly

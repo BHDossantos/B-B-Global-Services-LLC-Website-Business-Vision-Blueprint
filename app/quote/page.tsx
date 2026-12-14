@@ -51,11 +51,11 @@ export default async function QuotePage() {
 
             <div className="space-y-3 border-t border-navy-100 pt-6 text-sm">
               <a
-                href={`mailto:${siteConfig.email}`}
+                href="/contact"
                 className="flex items-center gap-3 text-navy-700 hover:text-accent-600"
               >
                 <Icon name="mail" className="h-5 w-5 text-accent-500" />
-                {siteConfig.email}
+                Contact form
               </a>
               <a
                 href={`tel:${siteConfig.phone.replace(/[^+\d]/g, "")}`}

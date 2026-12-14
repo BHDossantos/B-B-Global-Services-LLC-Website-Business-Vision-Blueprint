@@ -30,7 +30,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
 
       <Section>
         <div className="grid gap-12 lg:grid-cols-[1.3fr_0.7fr]">
-          <div>
+          <div id="contact-form">
             <ContactForm t={m.form} initialService={selected} serviceLabels={Object.fromEntries(localizedServices(activeLocale).map(s => [getService(s.slug)?.title ?? s.title, s.title]))} />
           </div>
 
@@ -52,10 +52,6 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
             ) : null}
 
             <div className="space-y-3 border-t border-navy-100 pt-6 text-sm">
-              <a href={`mailto:${siteConfig.email}`} className="flex items-center gap-3 text-navy-700 hover:text-accent-600">
-                <Icon name="mail" className="h-5 w-5 text-accent-500" />
-                {siteConfig.email}
-              </a>
               <a href={`tel:${siteConfig.phone.replace(/[^+\d]/g, "")}`} className="flex items-center gap-3 text-navy-700 hover:text-accent-600">
                 <Icon name="phone" className="h-5 w-5 text-accent-500" />
                 {siteConfig.phone} <span className="text-navy-400">(US)</span>

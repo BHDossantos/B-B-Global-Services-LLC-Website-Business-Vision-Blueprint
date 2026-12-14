@@ -111,7 +111,11 @@
           <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
         </div>
 
-        <p class="consent" id="consent-text">By providing your phone number and submitting this form, you agree to receive calls and text messages from Thrust Insurance about your insurance quote/request. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help.</p>
+        <!-- SMS consent: separate, unticked and optional. Leaving it blank still submits the quote request. -->
+        <label class="consent" style="display:flex;gap:10px;align-items:flex-start">
+          <input type="checkbox" id="sms-consent" name="sms_consent" style="margin-top:3px">
+          <span id="consent-text">Optional: Yes, I agree to receive calls and text messages from Thrust Insurance about my insurance quote/request. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of any purchase, and you can request a quote without it.</span>
+        </label>
 
         <button type="submit" id="submit-btn">Request My Quote</button>
 
@@ -168,6 +172,8 @@
     if (old) old.remove();
 
     var data = Object.fromEntries(new FormData(form).entries());
+    var smsConsent = document.getElementById('sms-consent').checked;
+    delete data.sms_consent;
     if (data.website) { form.classList.add('hide'); document.getElementById('success').classList.remove('hide'); return; }
     if (!data.name || !data.email || !data.phone) {
       form.insertAdjacentHTML('beforeend', '<p class="err">Name, email, and phone number are required.</p>');
@@ -179,12 +185,10 @@
       var res = await fetch('/api/quote', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(Object.assign({}, data, {
-          smsConsent: true,
-          // Submit the exact disclosure shown, so the consent record matches
-          // what the person actually read.
-          consentText: document.getElementById('consent-text').textContent.trim()
-        }))
+        body: JSON.stringify(Object.assign({}, data, { smsConsent: smsConsent },
+          // Only when the box is ticked: submit the exact disclosure shown, so the
+          // consent record matches what the person actually read.
+          smsConsent ? { consentText: document.getElementById('consent-text').textContent.trim() } : {}))
       });
       if (!res.ok) {
         var body = await res.json().catch(function () { return {}; });

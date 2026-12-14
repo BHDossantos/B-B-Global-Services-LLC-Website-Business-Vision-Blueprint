@@ -65,7 +65,8 @@ export function ContactForm({ t }: { t: Messages["form"] }) {
     setError("");
 
     const form = e.currentTarget;
-    const data = Object.fromEntries(new FormData(form).entries());
+    const { sms_consent, ...data } = Object.fromEntries(new FormData(form).entries());
+    const smsConsent = sms_consent === "on";
 
     // Honeypot check — bots fill hidden fields.
     if (data.company_website) {
@@ -78,7 +79,11 @@ export function ContactForm({ t }: { t: Messages["form"] }) {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify({
+          ...data,
+          smsConsent,
+          ...(smsConsent ? { consentText: t.smsConsent } : {}),
+        }),
       });
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
@@ -207,9 +212,12 @@ export function ContactForm({ t }: { t: Messages["form"] }) {
         </p>
       )}
 
-      {/* SMS consent disclosure — must remain directly adjacent to the submit
-          button for carrier (Twilio toll-free) verification. */}
-      <p className="mt-6 text-xs leading-relaxed text-navy-600">{t.smsConsent}</p>
+      {/* SMS consent: separate, unticked and optional, kept directly adjacent to
+          the submit button for carrier verification. Leaving it blank still submits. */}
+      <label className="mt-6 flex items-start gap-3 text-xs leading-relaxed text-navy-600">
+        <input type="checkbox" name="sms_consent" className="mt-0.5 h-4 w-4 shrink-0" />
+        <span>{t.smsConsent}</span>
+      </label>
 
       <button
         type="submit"

@@ -58,7 +58,7 @@ If we contact you with sales or marketing email, every message includes a clear 
 
 SMS/Text Messaging: B&B Global Services LLC does not sell, rent, or share mobile opt-in information or SMS consent with any third parties for marketing purposes. Phone numbers collected are used solely to contact you about your insurance quote/request. Message frequency varies; message and data rates may apply. Reply STOP to opt out, HELP for help.
 
-When you submit our insurance quote request form or another form on the Site and provide your phone number, you agree to the consent disclosure shown with that form, and we may contact you by phone call or text message about your request — for example to confirm details, follow up on your quote, or schedule a call. Consent to receive text messages is not a condition of any purchase. You can opt out of text messages at any time by replying STOP to any message; reply HELP for help, or contact us at ${siteConfig.url}/contact or ${siteConfig.phone}. We record the date, time, and exact disclosure text you agreed to as our record of consent.
+Texting is optional. When you submit our insurance quote request form or another form on the Site, we may call you about your request; we text you only if you tick the separate, optional text-message box on that form, and you can send the form without ticking it. If you tick it, we may contact you by text message about your request — for example to confirm details, follow up on your quote, or schedule a call. Consent to receive text messages is not a condition of any purchase. You can opt out of text messages at any time by replying STOP to any message; reply HELP for help, or contact us at ${siteConfig.url}/contact or ${siteConfig.phone}. We record the date, time, and exact disclosure text you agreed to as our record of consent.
 
 ## Data Retention
 
@@ -117,7 +117,7 @@ If you submit information through the Site (for example, via our contact form or
 
 ## Messaging Terms (SMS/Text)
 
-By providing your phone number through the Site (for example, on our insurance quote request form or contact form) and agreeing to the consent disclosure presented with the form, you consent to receive calls and text messages from ${siteConfig.name} about your request. Consent to receive text messages is not a condition of any purchase.
+Text messages are optional. If you tick the separate, optional text-message box on a form on the Site (for example, our insurance quote request form or contact form), you consent to receive calls and text messages from ${siteConfig.name} about your request. You can submit any form without ticking it. Consent to receive text messages is not a condition of any purchase or of accepting these Terms.
 
 **Types of messages you may receive.** Insurance quote follow-ups and quote details, requests for information needed to complete your quote, appointment and call scheduling or reminders, replies to questions you send us, and status updates about the request you submitted. We do not send unrelated marketing texts to numbers collected this way.
 

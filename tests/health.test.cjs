@@ -18,7 +18,7 @@ const configured = {
 };
 
 /** Build the route with a given env and a stubbed Resend /domains response. */
-function route(env = {}, domains = null, { fail = false } = {}) {
+function route(env = {}, domains = null, { fail = false, httpStatus = 200 } = {}) {
   const exports = {};
   const calls = [];
   vm.runInNewContext(compiled, {
@@ -32,7 +32,11 @@ function route(env = {}, domains = null, { fail = false } = {}) {
     fetch: async (url, options) => {
       calls.push({ url, options });
       if (fail) throw Error('network down');
-      return { ok: true, json: async () => ({ data: domains ?? [] }) };
+      return {
+        ok: httpStatus >= 200 && httpStatus < 300,
+        status: httpStatus,
+        json: async () => ({ data: domains ?? [] }),
+      };
     },
   });
   return { GET: exports.GET, calls };
@@ -92,6 +96,31 @@ test('unknown provider state is not delivery proof', async () => {
   const { GET } = route(configured, null, { fail: true });
   const { status, body } = await read(await GET());
   assert.equal(status, 503, 'an unreachable provider cannot confirm delivery');
+  assert.equal(body.checks.senderDomainStatus, 'unknown');
+});
+
+test('a sending-only key that cannot list domains reports not_checked, not degraded', async () => {
+  for (const httpStatus of [401, 403]) {
+    const { GET } = route(configured, null, { httpStatus });
+    const { status, body } = await read(await GET());
+    assert.equal(status, 200, `HTTP ${httpStatus} from /domains should not fail the canary`);
+    assert.equal(body.status, 'ok');
+    assert.equal(body.checks.senderDomainStatus, 'not_checked');
+    assert.ok(body.notes.some((n) => n.includes('not checked')));
+  }
+});
+
+test('a restricted key still degrades when email is otherwise unconfigured', async () => {
+  const { GET } = route({ RESEND_API_KEY: 'test-key', CONTACT_FROM_EMAIL: 'hello@example.test' }, null, { httpStatus: 401 });
+  const { status, body } = await read(await GET());
+  assert.equal(status, 503);
+  assert.equal(body.checks.emailConfigured, false);
+});
+
+test('other provider errors stay unknown and degraded', async () => {
+  const { GET } = route(configured, null, { httpStatus: 500 });
+  const { status, body } = await read(await GET());
+  assert.equal(status, 503);
   assert.equal(body.checks.senderDomainStatus, 'unknown');
 });
 

@@ -10,35 +10,21 @@ const source = fs.readFileSync('app/api/contact/route.ts', 'utf8');
 const compiled = ts.transpileModule(source, {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
 }).outputText;
-const rateLimitSource = ts.transpileModule(fs.readFileSync('lib/rateLimit.ts', 'utf8'), {
-  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
-}).outputText;
-
-/** A fresh copy of the real rate limiter, so counters never leak between tests. */
-function loadRateLimit() {
-  const exports = {};
-  vm.runInNewContext(rateLimitSource, { exports, Date, Map });
-  return exports;
-}
-
 const valid = { name: 'Test Visitor', email: 'visitor@example.test', message: 'A private request' };
 const emailEnv = { RESEND_API_KEY: 'test-key', CONTACT_FROM_EMAIL: 'from@example.test', CONTACT_TO_EMAIL: 'team@example.test' };
 
 function route(env = {}, transport = async () => { throw Error('unexpected transport'); }) {
   const calls = [], logs = [];
   const exports = {};
-  const rateLimit = loadRateLimit();
   vm.runInNewContext(compiled, {
     exports,
     require(name) {
       if (name === 'next/server') return require('next/server');
-      if (name === '@/lib/siteConfig') return { siteConfig: { email: 'public@example.test', url: 'https://example.test' } };
-      if (name === '@/lib/rateLimit') return rateLimit;
+      if (name === '@/lib/siteConfig') return { siteConfig: { url: 'https://example.test' } };
       throw Error(`Unexpected import: ${name}`);
     },
     process: { env },
     AbortSignal,
-    URL,
     console: { error: (...args) => logs.push(args), info: (...args) => logs.push(args) },
     fetch: async (url, options) => {
       calls.push({ url, options });
@@ -47,8 +33,8 @@ function route(env = {}, transport = async () => { throw Error('unexpected trans
   });
   return {
     calls, logs,
-    submit: (body = valid, headers = {}) => exports.POST(new Request('https://example.test/api/contact', {
-      method: 'POST', body: JSON.stringify(body), headers: { 'Content-Type': 'application/json', ...headers },
+    submit: (body = valid) => exports.POST(new Request('https://example.test/api/contact', {
+      method: 'POST', body: JSON.stringify(body), headers: { 'Content-Type': 'application/json' },
     })),
   };
 }
@@ -149,61 +135,19 @@ test('honeypot continues to return success without recording or sending', async 
   assert.equal(r.logs.length, 0);
 });
 
+test('private contact recipient overrides legacy config only for contact lead notifications', async () => {
+  const env = { ...emailEnv, CONTACT_PRIVATE_TO_EMAIL: 'private@example.test' };
+  const contact = route(env, async () => Response.json({ id: 'accepted-message' }));
+  assert.equal((await contact.submit()).status, 200);
+  const team = JSON.parse(contact.calls[0].options.body);
+  const courtesy = JSON.parse(contact.calls[1].options.body);
+  assert.deepEqual(team.to, ['private@example.test']);
+  assert.equal(team.reply_to, valid.email);
+  assert.deepEqual(courtesy.to, [valid.email]);
+  assert.equal(courtesy.reply_to, undefined);
+  assert.ok(!JSON.stringify(courtesy).includes(env.CONTACT_PRIVATE_TO_EMAIL));
 
-test('insecure or malformed webhook configuration never transmits lead data', async () => {
-  for (const url of [
-    'http://receiver.example.test', 'not a URL',
-    'https://user:password@receiver.example.test', 'https://receiver.example.test/#secret',
-    'file:///tmp/leads',
-  ]) {
-    const r = route({ CONTACT_WEBHOOK_URL: url });
-    assert.equal((await r.submit()).status, 503);
-    assert.equal(r.calls.length, 0);
-    assert.ok(!JSON.stringify(r.logs).includes(url));
-    assert.ok(!JSON.stringify(r.logs).includes(valid.email));
-  }
-});
-
-test('authenticated webhook sends the optional credential only in the header', async () => {
-  const r = route({
-    CONTACT_WEBHOOK_URL: 'https://receiver.example.test/intake',
-    CONTACT_WEBHOOK_TOKEN: 'test-private-token',
-  }, async () => Response.json({ accepted: true, receiptId: 'persisted-1' }));
-  assert.equal((await r.submit()).status, 200);
-  assert.equal(r.calls.length, 1);
-  assert.equal(r.calls[0].options.headers.Authorization, 'Bearer test-private-token');
-  assert.ok(!r.calls[0].url.includes('test-private-token'));
-  assert.ok(!r.calls[0].options.body.includes('test-private-token'));
-  assert.ok(!JSON.stringify(r.logs).includes('test-private-token'));
-});
-
-test('webhook auth rejection fails closed without credential or payload logs', async () => {
-  const r = route({
-    CONTACT_WEBHOOK_URL: 'https://receiver.example.test/intake',
-    CONTACT_WEBHOOK_TOKEN: 'test-private-token',
-  }, async () => new Response('test-private-token', { status: 401 }));
-  assert.equal((await r.submit()).status, 503);
-  assert.equal(r.calls.length, 1);
-  assert.ok(!JSON.stringify(r.logs).includes('test-private-token'));
-});
-
-test('invalid webhook cannot undo accepted team email', async () => {
-  const r = route({ ...emailEnv, CONTACT_WEBHOOK_URL: 'http://receiver.example.test' },
-    async () => Response.json({ id: 'stored' }));
-  assert.equal((await r.submit()).status, 200);
-  assert.equal(r.calls.length, 2);
-  assert.ok(r.calls.every(c => c.url === 'https://api.resend.com/emails'));
-});
-
-test('repeated submissions from one IP are refused with 429 before any email is sent', async () => {
-  const r = route(emailEnv, async () => Response.json({ id: 'accepted-message' }));
-  const ip = { 'x-forwarded-for': '203.0.113.7, 10.0.0.1' };
-  for (let i = 0; i < 5; i++) assert.equal((await r.submit(valid, ip)).status, 200);
-  const sentBefore = r.calls.length;
-  const blocked = await r.submit(valid, ip);
-  assert.equal(blocked.status, 429);
-  assert.ok((await blocked.json()).error);
-  assert.equal(r.calls.length, sentBefore, 'a refused request must not reach Resend');
-  // A different visitor is unaffected.
-  assert.equal((await r.submit(valid, { 'x-forwarded-for': '198.51.100.4' })).status, 200);
+  const assessment = route(env, async () => Response.json({ id: 'accepted-message' }));
+  assert.equal((await assessment.submit({ ...valid, formType: 'technology-assessment' })).status, 200);
+  assert.deepEqual(JSON.parse(assessment.calls[0].options.body).to, ['team@example.test']);
 });

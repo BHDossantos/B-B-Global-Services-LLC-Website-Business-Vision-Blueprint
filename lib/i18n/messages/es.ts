@@ -369,7 +369,7 @@ export const es: Widen<Messages> = {
     submit: "Solicitar Mi Cotización",
     sending: "Enviando…",
     smsConsent:
-      "Al proporcionar tu número de teléfono y enviar este formulario, aceptas recibir llamadas y mensajes de texto de B&B Global Services sobre tu cotización o solicitud de seguro. La frecuencia de los mensajes varía. Pueden aplicarse tarifas de mensajes y datos. Responde STOP para darte de baja o HELP para obtener ayuda.",
+      "Opcional: Sí, acepto recibir llamadas y mensajes de texto de B&B Global Services sobre mi cotización o solicitud de seguro. La frecuencia de los mensajes varía. Pueden aplicarse tarifas de mensajes y datos. Responde STOP para darte de baja o HELP para obtener ayuda. El consentimiento no es condición de ninguna compra y puedes enviar esta solicitud sin él.",
     legalIntro: "Lee nuestra",
     privacyPolicy: "Política de Privacidad",
     termsOfService: "Términos y Condiciones",
@@ -447,7 +447,7 @@ export const es: Widen<Messages> = {
     successBody:
       "Un miembro de nuestro equipo te contactará dentro de un día hábil — por teléfono, correo o mensaje de texto — para programar tu llamada de descubrimiento.",
     smsConsent:
-      "Al proporcionar tu número de teléfono y enviar este formulario, aceptas recibir llamadas y mensajes de texto de B&B Global Services LLC sobre tu solicitud. La frecuencia de los mensajes varía. Pueden aplicarse tarifas de mensajes y datos. Responde STOP para darte de baja o HELP para obtener ayuda.",
+      "Opcional: Sí, acepto recibir llamadas y mensajes de texto de B&B Global Services LLC sobre mi solicitud. La frecuencia de los mensajes varía. Pueden aplicarse tarifas de mensajes y datos. Responde STOP para darte de baja o HELP para obtener ayuda. El consentimiento no es condición de ninguna compra y puedes enviar esta solicitud sin él.",
     consent:
       "Al enviar este formulario, aceptas que te contactemos sobre tu consulta. Respetamos tu privacidad y nunca compartimos tu información.",
     privacyPolicy: "Política de Privacidad",

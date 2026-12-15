@@ -365,7 +365,7 @@ export const it: Widen<Messages> = {
     sending: "Invio in corso…",
     // Informativa di consenso SMS mostrata all'opt-in.
     smsConsent:
-      "Fornendo il tuo numero di telefono e inviando questo modulo, accetti di ricevere chiamate e messaggi di testo da B&B Global Services in merito al tuo preventivo o alla tua richiesta assicurativa. La frequenza dei messaggi varia. Possono essere applicate tariffe per messaggi e dati. Rispondi STOP per annullare l'iscrizione o HELP per assistenza.",
+      "Facoltativo: Sì, accetto di ricevere chiamate e messaggi di testo da B&B Global Services in merito al mio preventivo o alla mia richiesta assicurativa. La frequenza dei messaggi varia. Possono essere applicate tariffe per messaggi e dati. Rispondi STOP per annullare l'iscrizione o HELP per assistenza. Il consenso non è una condizione di acquisto e puoi inviare questa richiesta anche senza.",
     legalIntro: "Consulta:",
     privacyPolicy: "Informativa sulla privacy",
     termsOfService: "Termini e condizioni",
@@ -442,7 +442,7 @@ export const it: Widen<Messages> = {
     successBody:
       "Un membro del nostro team ti ricontatterà entro un giorno lavorativo — per telefono, email o SMS — per fissare la tua discovery call.",
     smsConsent:
-      "Fornendo il tuo numero di telefono e inviando questo modulo, accetti di ricevere chiamate e messaggi di testo da B&B Global Services LLC in merito alla tua richiesta. La frequenza dei messaggi varia. Possono essere applicate tariffe per messaggi e dati. Rispondi STOP per annullare l'iscrizione o HELP per assistenza.",
+      "Facoltativo: Sì, accetto di ricevere chiamate e messaggi di testo da B&B Global Services LLC in merito alla mia richiesta. La frequenza dei messaggi varia. Possono essere applicate tariffe per messaggi e dati. Rispondi STOP per annullare l'iscrizione o HELP per assistenza. Il consenso non è una condizione di acquisto e puoi inviare questa richiesta anche senza.",
     consent:
       "Inviando il modulo, accetti di essere contattato in merito alla tua richiesta. Rispettiamo la tua privacy e non condividiamo mai le tue informazioni.",
     privacyPolicy: "Informativa sulla privacy",

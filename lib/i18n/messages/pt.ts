@@ -365,7 +365,7 @@ export const pt: Widen<Messages> = {
     sending: "Enviando…",
     // LITERAL — aviso de consentimento de SMS verificado pelas operadoras. Não edite.
     smsConsent:
-      "Ao informar seu telefone e enviar este formulário, você concorda em receber ligações e mensagens de texto da B&B Global Services sobre a sua cotação/solicitação de seguro. A frequência de mensagens varia. Podem incidir tarifas de mensagem e dados. Responda STOP para cancelar o recebimento e HELP para obter ajuda.",
+      "Opcional: Sim, concordo em receber ligações e mensagens de texto da B&B Global Services sobre a minha cotação/solicitação de seguro. A frequência de mensagens varia. Podem incidir tarifas de mensagem e dados. Responda STOP para cancelar o recebimento e HELP para obter ajuda. O consentimento não é condição para nenhuma compra e você pode enviar esta solicitação sem ele.",
     legalIntro: "Leia nossa",
     privacyPolicy: "Política de Privacidade",
     termsOfService: "Termos e Condições",
@@ -438,7 +438,7 @@ export const pt: Widen<Messages> = {
     successBody:
       "Um membro do nosso time fará contato em até um dia útil — por telefone, e-mail ou mensagem de texto — para agendar sua conversa de descoberta.",
     smsConsent:
-      "Ao fornecer seu número de telefone e enviar este formulário, você concorda em receber ligações e mensagens de texto da B&B Global Services LLC sobre sua solicitação. A frequência das mensagens varia. Podem ser aplicadas tarifas de mensagens e dados. Responda STOP para cancelar ou HELP para obter ajuda.",
+      "Opcional: Sim, concordo em receber ligações e mensagens de texto da B&B Global Services LLC sobre minha solicitação. A frequência das mensagens varia. Podem ser aplicadas tarifas de mensagens e dados. Responda STOP para cancelar ou HELP para obter ajuda. O consentimento não é condição para nenhuma compra e você pode enviar esta solicitação sem ele.",
     consent:
       "Ao enviar, você concorda em ser contatado sobre sua solicitação. Respeitamos sua privacidade e nunca compartilhamos suas informações.",
     privacyPolicy: "Política de Privacidade",

@@ -22,7 +22,7 @@ export default function AssessmentPage() {
       <PageHeader
         eyebrow="Free Technology Health Check"
         title="How Healthy Is Your Technology?"
-        description="Answer 8 quick questions to score your technology maturity across strategy, delivery, cloud, security, reliability, recovery, and support. Takes about two minutes — get your results instantly."
+        description="Answer 8 quick questions to score your technology maturity across strategy, delivery, cloud, security, reliability, recovery, and support. Takes about two minutes. See one finding first, then enter your email and company name for the complete report and private email copy."
       />
 
       <Section>
@@ -55,3 +55,4 @@ export default function AssessmentPage() {
     </>
   );
 }
+

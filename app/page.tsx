@@ -16,6 +16,7 @@ import { FAQAccordion } from "@/components/FAQAccordion";
 import { FaqJsonLd } from "@/components/JsonLd";
 import { Icon } from "@/components/Icon";
 import { regions, globalStats } from "@/lib/content/global";
+import { siteConfig } from "@/lib/siteConfig";
 import { getMessages } from "@/lib/i18n";
 import {
   localizedServices,
@@ -30,6 +31,7 @@ export default async function HomePage() {
   const svc = localizedServices(activeLocale);
   const inds = localizedIndustries(activeLocale);
   const { painPoints, differentiators, featuredSolutions, faqs } = localizedSiteContent(activeLocale);
+  const offer = m.pages.pricing.check;
   return (
     <>
       <FaqJsonLd items={faqs} />
@@ -37,6 +39,51 @@ export default async function HomePage() {
 
       {/* Credibility stats */}
       <StatsBand />
+
+      {/* The priced way in, shown up front so buyers see a fixed price and a
+          clear next step without hunting for the pricing page. */}
+      <Section>
+        <div className="mx-auto grid max-w-5xl gap-8 rounded-2xl border border-accent-200 bg-white p-8 shadow-sm ring-1 ring-accent-100 lg:grid-cols-[1.3fr_1fr]">
+          <div>
+            <Eyebrow>{offer.eyebrow}</Eyebrow>
+            <h2 className="mt-3 text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl">
+              {offer.title}
+            </h2>
+            <p className="mt-4 flex items-baseline gap-3">
+              <span className="text-4xl font-bold text-navy-900">{offer.price}</span>
+              <span className="text-sm text-navy-500">{offer.priceNote}</span>
+            </p>
+            <p className="mt-4 text-navy-600">{offer.body}</p>
+            <p className="mt-4 text-sm font-semibold text-accent-600">{offer.credit}</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Button href={siteConfig.bookingUrl} external>
+                {offer.cta}
+              </Button>
+              <Button href="/pricing" variant="ghost">
+                {m.pages.pricing.seeWhatsIncluded} <Icon name="arrow" className="h-4 w-4" />
+              </Button>
+            </div>
+          </div>
+          <div className="rounded-xl bg-navy-50 p-6">
+            <h3 className="text-sm font-semibold uppercase tracking-wide text-navy-500">
+              {offer.ladderTitle}
+            </h3>
+            <ol className="mt-4 space-y-4">
+              {offer.ladder.map((step, i) => (
+                <li key={step.name} className="flex gap-3">
+                  <span className="flex h-7 w-7 flex-none items-center justify-center rounded-full bg-accent-500 text-sm font-semibold text-white">
+                    {i + 1}
+                  </span>
+                  <span>
+                    <span className="block text-sm font-semibold text-navy-900">{step.name}</span>
+                    <span className="block text-sm text-navy-600">{step.detail}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </Section>
 
       {/* Section 2: Problem Statement */}
       <Section muted>

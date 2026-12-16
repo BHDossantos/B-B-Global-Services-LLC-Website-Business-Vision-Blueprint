@@ -214,7 +214,7 @@ export const en = {
       models: [
         {
           title: "Fixed-scope assessments",
-          body: "Clear, time-boxed reviews with defined deliverables — like the Technology Health Check — so you know exactly what you'll get and what it costs before we start.",
+          body: "Clear, time-boxed reviews with defined deliverables — like the €750 Cloud Cost and Reliability Check — so you know exactly what you'll get and what it costs before we start.",
         },
         {
           title: "Value-based projects",
@@ -233,6 +233,39 @@ export const en = {
       ctaCopy:
         "Take the free Technology Health Check or book a short call — we'll recommend the right starting point and give you a clear, custom proposal.",
       ctaButton: "Talk to an Expert",
+      seeWhatsIncluded: "See what's included",
+      faqEyebrow: "Before you book",
+      faqTitle: "Questions About the €750 Check",
+      faqs: [
+        {
+          question: "What happens during the 5-day check?",
+          answer: "We review your cloud bill, your reliability setup and your delivery pipeline. You get risks ranked high or medium across cost, reliability, security and delivery, a euro estimate for each leak, the top three leaks ranked by euro impact, and a fixed-price plan to fix them. It ends with a 30-minute readout call with Bruno.",
+        },
+        {
+          question: "How is this different from the free Technology Health Check?",
+          answer: "The free Health Check is a 2-minute online self-assessment: you answer eight questions and get a quick read on where you stand. The €750 check is hands-on work on your real cloud bill, systems and pipeline, delivered over 5 days.",
+        },
+        {
+          question: "What if we don't continue to the sprint?",
+          answer: "You keep the fix plan. Your own team or any other provider can carry it out, and there is no obligation to continue with us.",
+        },
+        {
+          question: "How does the €750 credit work?",
+          answer: "If you go on to the €4,500 Production Reliability Sprint, the €750 is credited in full, so the check costs you nothing extra.",
+        },
+        {
+          question: "How do we pay?",
+          answer: "Both are fixed prices, not hourly billing. The check is €750, invoiced before work starts. The sprint is €4,500, with half due on signature.",
+        },
+        {
+          question: "Which clouds do you cover?",
+          answer: "AWS, Microsoft Azure and Google Cloud.",
+        },
+        {
+          question: "What is the 20-minute call for?",
+          answer: "It is a short conversation to see whether the check fits your situation before you commit to anything.",
+        },
+      ],
     },
     about: {
       eyebrow: "About",

@@ -152,7 +152,7 @@ export function RoiCalculator() {
         <div className="mt-auto pt-6">
           <Link
             href={siteConfig.bookingUrl}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent-500 px-6 py-3 text-base font-semibold text-white transition hover:bg-accent-600"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent-600 px-6 py-3 text-base font-semibold text-white transition hover:bg-accent-700"
           >
             Reduce Your Downtime Cost <Icon name="arrow" className="h-4 w-4" />
           </Link>

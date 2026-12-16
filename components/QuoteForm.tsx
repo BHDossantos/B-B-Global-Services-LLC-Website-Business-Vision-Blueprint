@@ -175,7 +175,7 @@ export function QuoteForm({ t }: { t: Messages["quote"] }) {
         type="submit"
         disabled={status === "submitting"}
         className={cn(
-          "mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent-500 px-6 py-3 text-base font-semibold text-white shadow-sm transition hover:bg-accent-600 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
+          "mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent-600 px-6 py-3 text-base font-semibold text-white shadow-sm transition hover:bg-accent-700 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
         )}
       >
         {status === "submitting" ? t.sending : t.submit}

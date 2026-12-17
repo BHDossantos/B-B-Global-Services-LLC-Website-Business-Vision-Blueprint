@@ -20,7 +20,7 @@ export const pt: Widen<Messages> = {
     global: "Entrega Global",
   },
   cta: {
-    bookConsultation: "Agende uma Consultoria",
+    bookConsultation: "Solicite uma consultoria",
     exploreServices: "Conheça os Serviços",
     freeHealthCheck: "Diagnóstico Gratuito de Tecnologia",
     talkToTeam: "Fale com Nosso Time",
@@ -28,7 +28,7 @@ export const pt: Widen<Messages> = {
     viewAllServices: "Ver todos os serviços",
     learnMore: "Saiba mais",
     getStarted: "Começar",
-    scheduleConsultation: "Agende uma Consultoria",
+    scheduleConsultation: "Solicite uma consultoria",
     readArticle: "Ler artigo",
     startFreeCheck: "Iniciar o Diagnóstico Gratuito",
   },
@@ -310,9 +310,9 @@ export const pt: Widen<Messages> = {
     },
     contact: {
       eyebrow: "Contato",
-      title: "Agende uma Conversa de Descoberta",
+      title: "Solicite uma conversa inicial",
       description:
-        "Solicite um orçamento ou uma consultoria e nosso time fará contato sobre sua solicitação — por telefone, e-mail ou mensagem de texto, caso você informe seu número. Seja para construir uma aplicação, modernizar a cloud, fortalecer a segurança, dar suporte à sua equipe ou se preparar para recuperação de desastres — vamos conversar.",
+        "Conte o que você precisa. Solicite uma conversa inicial, um orçamento ou uma avaliação, e nossa equipe vai entrar em contato.",
       bookDirectTitle: "Prefere agendar diretamente?",
       bookDirectBody: "Escolha um horário que funcione para você e chegaremos preparados.",
       bookOnCalendly: "Agendar no Calendly",
@@ -431,12 +431,12 @@ export const pt: Widen<Messages> = {
     ],
     timelines: ["Imediatamente", "1–3 meses", "3–6 meses", "Mais de 6 meses", "Apenas explorando"],
     messagePlaceholder: "Conte-nos sobre seus objetivos, seus sistemas e o problema que gostaria de resolver.",
-    submit: "Agendar uma Conversa de Descoberta",
+    submit: "Solicite uma conversa inicial",
     sending: "Enviando…",
     errorGeneric: "Algo deu errado.",
-    successTitle: "Obrigado — entraremos em contato em breve.",
+    successTitle: "Obrigado, recebemos sua solicitação.",
     successBody:
-      "Um membro do nosso time fará contato em até um dia útil — por telefone, e-mail ou mensagem de texto — para agendar sua conversa de descoberta.",
+      "Ainda não há uma conversa agendada. Nossa equipe vai entrar em contato para combinar um horário.",
     smsConsent:
       "Ao fornecer seu número de telefone e enviar este formulário, você concorda em receber ligações e mensagens de texto da B&B Global Services LLC sobre sua solicitação. A frequência das mensagens varia. Podem ser aplicadas tarifas de mensagens e dados. Responda STOP para cancelar ou HELP para obter ajuda.",
     consent:

@@ -12,9 +12,9 @@ import { fill, getMessages } from "@/lib/i18n";
 import { localizedSiteContent } from "@/lib/content/i18n";
 
 export const metadata: Metadata = {
-  title: "Contact — Schedule a Discovery Call",
+  title: "Contact — Request a Discovery Call",
   description:
-    "Tell us about your goals and systems. Book a consultation, request an assessment, or ask about managed services.",
+    "Tell us about your goals and systems. Request a discovery call, request an assessment, or ask about managed services.",
 };
 
 export default async function ContactPage({ searchParams }: { searchParams: Promise<{ service?: string | string[] }> }) {

@@ -1,0 +1,58 @@
+name: Native mobile QA
+on:
+  pull_request:
+    paths: ['mobile/**', '.github/workflows/mobile-native-qa.yml']
+  push:
+    branches: [main]
+    paths: ['mobile/**', '.github/workflows/mobile-native-qa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: '8.11.1'
+      - name: Compile debug APK
+        working-directory: mobile/android
+        run: gradle --no-daemon :app:assembleDebug
+      - uses: actions/upload-artifact@v7
+        with:
+          name: bb-global-android-debug
+          path: mobile/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 7
+
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build native iOS simulator app
+        working-directory: mobile/ios
+        run: |
+          set -euo pipefail
+          mkdir -p build/BBGlobal.app
+          plutil -lint Info.plist
+          cp Info.plist build/BBGlobal.app/Info.plist
+          sdk="$(xcrun --sdk iphonesimulator --show-sdk-path)"
+          xcrun --sdk iphonesimulator swiftc -parse-as-library \
+            -target arm64-apple-ios16.0-simulator -sdk "$sdk" \
+            -o build/BBGlobal.app/BBGlobal BBGlobal.swift
+          codesign --force --sign - build/BBGlobal.app
+          codesign --verify --strict build/BBGlobal.app
+          ditto -c -k --keepParent build/BBGlobal.app build/BBGlobal-simulator.zip
+      - uses: actions/upload-artifact@v7
+        with:
+          name: bb-global-ios-simulator
+          path: mobile/ios/build/BBGlobal-simulator.zip
+          if-no-files-found: error
+          retention-days: 7

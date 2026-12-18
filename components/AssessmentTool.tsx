@@ -315,7 +315,9 @@ export function AssessmentTool() {
           href={siteConfig.bookingUrl}
           className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-accent-500 px-6 py-3 text-base font-semibold text-white transition hover:bg-accent-600"
         >
-          Book a 20-minute call <Icon name="arrow" className="h-4 w-4" />
+          {/^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?contact(?:\/?(?:[?#].*)?)$/i.test(siteConfig.bookingUrl)
+            ? "Request a discovery call"
+            : "Book a 20-minute call"} <Icon name="arrow" className="h-4 w-4" />
         </Link>
         <Link
           href="/pricing"

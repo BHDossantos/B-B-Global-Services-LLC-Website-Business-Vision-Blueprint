@@ -4,12 +4,13 @@ import { useState } from "react";
 import Link from "next/link";
 import { Icon } from "./Icon";
 import { cn } from "./ui";
+import { pricingOffers, pricingInquiryService } from "@/lib/pricing-inquiry";
 import type { Messages } from "@/lib/i18n/messages/en";
 
 // Submitted option VALUES stay in English so lead scoring, CRM fields, and
 // notification emails remain stable across locales; only labels translate.
 const services = [
-  "€750 Cloud Cost and Reliability Check",
+  pricingOffers[0],
   "Strategy & Advisory",
   "Application & Product Development",
   "Cloud, DevOps & Platform Engineering",
@@ -18,10 +19,12 @@ const services = [
   "IMAC & Managed Technology Services",
   "Not sure yet",
   "Data, Analytics & AI",
+  pricingOffers[1],
+  pricingOffers[2],
 ];
 
 // Every priced offer is in euros, so budgets are too. "Under €5,000" covers
-// the €750 check and the €4,500 sprint.
+// Triage; the €5,000–€10,000 range covers Audit.
 const budgets = [
   "Under €5,000",
   "€5,000–€10,000",
@@ -156,7 +159,7 @@ export function ContactForm({ t, initialService = "", serviceLabels = {} }: { t:
           <label htmlFor="service" className={labelClass}>
             {t.serviceNeeded}
           </label>
-          <select id="service" name="service" className={inputClass} defaultValue={services.includes(initialService) ? initialService : ""}>
+          <select id="service" name="service" className={inputClass} defaultValue={services.includes(pricingInquiryService(initialService) ?? initialService) ? (pricingInquiryService(initialService) ?? initialService) : ""}>
             <option value="" disabled>{t.select}</option>
             {services.map((s, i) => (
               <option key={s} value={s}>{serviceLabels[s] ?? t.services[i] ?? s}</option>

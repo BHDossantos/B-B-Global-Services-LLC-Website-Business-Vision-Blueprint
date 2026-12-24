@@ -1,3 +1,4 @@
+import { pricingInquiryService } from "@/lib/pricing-inquiry";
 import { getService } from "@/lib/content/services";
 import { localizedServices } from "@/lib/content/i18n";
 import { getLocale as readActiveLocale } from "@/lib/i18n";
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
 
 export default async function ContactPage({ searchParams }: { searchParams: Promise<{ service?: string | string[] }> }) {
   const { service } = await searchParams;
-  const selected = typeof service === "string" ? getService(service)?.title ?? "" : "";
+  const selected = typeof service === "string" ? pricingInquiryService(service) ?? getService(service)?.title ?? "" : "";
   const activeLocale = await readActiveLocale();
   const m = getMessages(activeLocale);
   const t = m.pages.contact;

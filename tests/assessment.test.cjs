@@ -7,7 +7,7 @@ const path = require('node:path');
 
 const SITE = 'https://example.test';
 const CRM = 'https://crm.example.test/assessments';
-function setup({ operator = true, crm = true, report = true } = {}) {
+function setup({ operator = true, crm = true, report = true, scores } = {}) {
   const states = [], requests = [], provider = [], cache = new Map();
   let cursor = 0;
   const react = { ...require('react'),
@@ -59,7 +59,7 @@ function setup({ operator = true, crm = true, report = true } = {}) {
   }
   const { AssessmentTool }=load(path.resolve('components/AssessmentTool.tsx'));
   const { assessmentQuestions }=load(path.resolve('lib/content/assessment.ts'));
-  const answers=Object.fromEntries(assessmentQuestions.map((q,i)=>[q.id,i===0?0:3]));
+  const answers=Object.fromEntries(assessmentQuestions.map((q,i)=>[q.id,scores ? scores[i] : i===0?0:3]));
   const render=()=>{cursor=0;return AssessmentTool();};
   function nodes(x) {
     if (!x || typeof x !== 'object') return [];
@@ -75,7 +75,7 @@ function setup({ operator = true, crm = true, report = true } = {}) {
     method:'POST',headers:{'Content-Type':'application/json',...init.headers},
     body:JSON.stringify({answers,email:fields.email,company:fields.company,intent:fields.intent,callback:false,...data})
   }));
-  return {provider,requests,env,render,nodes,text,button,api,
+  return {provider,requests,env,render,nodes,text,button,api,assessmentQuestions, buildReport:load(path.resolve('lib/assessmentReport.ts')).buildAssessmentReport,
     finish() { for (const q of assessmentQuestions) button(q.options.find(o=>o.score===answers[q.id]).label).props.onClick(); },
     submit(extra={}) { return nodes(render()).find(n=>n.type==='form').props.onSubmit({preventDefault(){},currentTarget:{...fields,...extra}}); },
   };
@@ -167,4 +167,49 @@ test('90-day intent is optional; skipped intent stays unqualified',async()=>{
   const saved=h.provider.find(p=>p.url===CRM).body;
   assert.equal(saved.intent90Days,'unknown');
   assert.equal(saved.qualification,'pending_intent');
+});
+
+test('all 65,536 valid score combinations return exactly the lowest three non-perfect pillars',()=>{
+  const h=setup(), qs=h.assessmentQuestions;
+  assert.equal(qs.length,8);
+  for(let key=0;key<4**qs.length;key++){
+    const scores=Array.from({length:qs.length},(_,i)=> (key >> (2*i)) & 3);
+    const answers=Object.fromEntries(qs.map((q,i)=>[q.id,scores[i]]));
+    const got=h.buildReport(answers);
+    const expected=[];
+    for(let score=0;score<3;score++){
+      qs.forEach((q,i)=>{if(scores[i]===score && expected.length<3)expected.push(q.id)});
+    }
+    assert.equal(JSON.stringify(got.focus.map(q=>q.id)), JSON.stringify(expected), 'focus mismatch for '+scores.join(','));
+    assert.equal(got.total,scores.reduce((a,b)=>a+b,0));
+  }
+});
+
+test('UI, server response and mock report email agree for 0–3+ imperfect pillars',async()=>{
+  const cases=[
+    {scores:[3,3,3,3,3,3,3,3],ids:[]},
+    {scores:[3,3,2,3,3,3,3,3],ids:['cloud']},
+    {scores:[3,1,3,2,3,3,3,3],ids:['delivery','security']},
+    {scores:[2,0,3,1,3,3,3,0],ids:['delivery','ownership','security']}
+  ];
+  for(const {scores,ids} of cases){
+    const h=setup({scores});h.finish();await h.submit();
+    const root=h.nodes(h.render()).find(n=>n.type==='div' && n.props?.className==='mt-8 rounded-xl bg-navy-50 p-5');
+    assert.ok(root,'focus region exists');
+    const uiIds=h.nodes(root).filter(n=>n.type==='li').map(n=>h.text(n).split('→')[0]);
+    const expected=ids.map(id=>h.assessmentQuestions.find(q=>q.id===id).pillar);
+    assert.equal(uiIds.length,expected.length);
+    expected.forEach((pillar,i)=>assert.ok(uiIds[i].startsWith(pillar)));
+    const mail=h.provider.find(p=>p.body.to?.[0]==='person@gmail.com').body.text;
+    const emailed=mail.split('Focus areas\n')[1].split('\n\nRecommended next step')[0];
+    const reply=await (await h.api()).json();
+    assert.equal(JSON.stringify(reply.report.focus.map(q=>q.id)), JSON.stringify(ids));
+    if(!ids.length){
+      assert.equal(h.text(root).includes(emailed),true);
+      assert.match(emailed,/No gaps identified/);
+    }else{
+      assert.equal(emailed.split('\n').length,ids.length);
+      expected.forEach((pillar,i)=>assert.ok(emailed.split('\n')[i].startsWith('• '+pillar+': ')));
+    }
+  }
 });

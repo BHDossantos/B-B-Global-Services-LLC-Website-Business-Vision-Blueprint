@@ -7,7 +7,7 @@ const path = require('node:path');
 
 // Run the real component handlers with isolated hooks/transports. No contact
 // data leaves the test; the actual scoring/catalog modules are loaded below.
-function assessment(accept = true) {
+function assessment(accept = true, scores) {
   const states = [], requests = [], cache = new Map();
   let cursor = 0;
   const react = { ...require('react'),
@@ -56,7 +56,7 @@ function assessment(accept = true) {
     button(label) { return nodes(render()).find(n => n.type === 'button' && text(n).includes(label)); },
     finish() {
       const { assessmentQuestions } = load(path.resolve('lib/content/assessment.ts'));
-      for (const q of assessmentQuestions) this.button(q.options[0].label).props.onClick();
+      for (const [i,q] of assessmentQuestions.entries()) this.button(q.options[scores ? scores[i] : 0].label).props.onClick();
     },
   };
 }
@@ -88,4 +88,36 @@ test('failed intake is not acknowledged and results remain accessible', async ()
   assert.doesNotMatch(a.text(a.render()), /request was received/);
   a.button('Back to my results').props.onClick();
   assert.match(a.text(a.render()), /Your maturity by area/);
+});
+
+test('real immediate-result UI displays exactly 0–3 below-perfect pillars with no intake',()=>{
+  const cases=[
+    [[3,3,3,3,3,3,3,3],[]],
+    [[3,3,2,3,3,3,3,3],['Cloud & DevOps']],
+    [[3,1,3,2,3,3,3,3],['Software Delivery','Security & Compliance']],
+    [[2,0,3,1,3,3,3,0],['Software Delivery','Ownership & Documentation','Security & Compliance']]
+  ];
+  for(const [scores,expected] of cases){
+    const a=assessment(true,scores);a.finish();
+    const region=a.nodes(a.render()).find(n=>n.type==='div'&& n.props?.className==='mt-8 rounded-xl bg-navy-50 p-5');
+    assert.ok(region);
+    const labels=a.nodes(region).filter(n=>n.type==='li').map(n=>a.text(n));
+    assert.equal(labels.length,expected.length);
+    expected.forEach((pillar,i)=>assert.ok(labels[i].startsWith(pillar)));
+    assert.equal(a.text(region).includes('No gaps identified'),expected.length===0);
+    assert.equal(a.requests.length,0);
+  }
+});
+test('shared focus selector is exhaustive over all 65,536 valid answer vectors',()=>{
+  const file=fs.readFileSync('lib/content/assessment.ts','utf8');
+  const code=ts.transpileModule(file,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}}).outputText;
+  const exports={};vm.runInNewContext(code,{exports});
+  const qs=exports.assessmentQuestions;
+  assert.equal(qs.length,8);
+  for(let key=0;key<4**qs.length;key++){
+    const areas=Array.from(qs,(q,i)=>({id:q.id,score:(key>>(2*i))&3}));
+    const expected=[];
+    for(let s=0;s<3;s++) for(const a of areas) if(a.score===s&&expected.length<3)expected.push(a.id);
+    assert.equal(JSON.stringify(exports.selectFocusAreas(areas).map(a=>a.id)),JSON.stringify(expected));
+  }
 });

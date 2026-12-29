@@ -8,6 +8,8 @@ import {
   assessmentQuestions,
   getTier,
   maxScore,
+  selectFocusAreas,
+  noFocusGapsMessage,
 } from "@/lib/content/assessment";
 import { getService } from "@/lib/content/services";
 import { siteConfig } from "@/lib/siteConfig";
@@ -47,10 +49,7 @@ export function AssessmentTool() {
 
   // Weakest pillars drive the personalized recommendations.
   const weakest = useMemo(() => {
-    return [...assessmentQuestions]
-      .map((q) => ({ q, score: answers[q.id] ?? 0 }))
-      .sort((a, b) => a.score - b.score)
-      .slice(0, 3)
+    return selectFocusAreas(assessmentQuestions.map((q) => ({ q, score: answers[q.id] ?? 0 })))
       .map(({ q }) => q);
   }, [answers]);
 
@@ -271,6 +270,9 @@ export function AssessmentTool() {
         <h3 className="text-sm font-semibold uppercase tracking-wider text-accent-600">
           Recommended focus areas
         </h3>
+        {weakest.length === 0 && (
+          <p className="mt-3 text-sm text-navy-700">{noFocusGapsMessage}</p>
+        )}
         <ul className="mt-3 space-y-2">
           {weakest.map((q) => {
             const svc = getService(q.serviceSlug);

@@ -1,4 +1,4 @@
-import { assessmentQuestions, getTier, maxScore } from "@/lib/content/assessment";
+import { assessmentQuestions, getTier, maxScore, selectFocusAreas } from "@/lib/content/assessment";
 
 export const intentOptions = [
   ["planning", "Planning a project in the next 90 days"],
@@ -29,6 +29,6 @@ export function buildAssessmentReport(answers: Record<string, number>) {
   const areas = assessmentQuestions.map(q => ({ id: q.id, pillar: q.pillar, serviceSlug: q.serviceSlug, score: answers[q.id] }));
   const total = areas.reduce((sum, q) => sum + q.score, 0);
   return { total, maxScore, percent: Math.round(total / maxScore * 100), tier: getTier(total), areas,
-    focus: [...areas].sort((a, b) => a.score - b.score).slice(0, 3) };
+    focus: selectFocusAreas(areas) };
 }
 export type AssessmentReport = ReturnType<typeof buildAssessmentReport>;

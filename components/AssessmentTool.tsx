@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { Icon } from "./Icon";
 import { cn } from "./ui";
-import { assessmentQuestions } from "@/lib/content/assessment";
+import { assessmentQuestions, noFocusGapsMessage } from "@/lib/content/assessment";
 import { assessmentFinding, intentOptions, type AssessmentReport } from "@/lib/assessmentReport";
 import { getService } from "@/lib/content/services";
 import { siteConfig } from "@/lib/siteConfig";
@@ -231,6 +231,9 @@ export function AssessmentTool() {
         <h3 className="text-sm font-semibold uppercase tracking-wider text-accent-600">
           Recommended focus areas
         </h3>
+        {report.focus.length === 0 && (
+          <p className="mt-3 text-sm text-navy-700">{noFocusGapsMessage}</p>
+        )}
         <ul className="mt-3 space-y-2">
           {report.focus.map((q) => {
             const svc = getService(q.serviceSlug);

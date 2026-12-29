@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { assessmentQuestions } from "@/lib/content/assessment";
+import { assessmentQuestions, noFocusGapsMessage } from "@/lib/content/assessment";
 import { buildAssessmentReport, intentOptions } from "@/lib/assessmentReport";
 import { siteConfig } from "@/lib/siteConfig";
 
@@ -131,7 +131,7 @@ export async function POST(request: Request) {
   }
 
   const areaText = report.areas.map(area => `${area.pillar}: ${area.score}/3`).join("\n");
-  const nextSteps = report.focus.map(area => `• ${area.pillar}: ${siteConfig.url}/services/${area.serviceSlug}`).join("\n");
+  const nextSteps = report.focus.length === 0 ? noFocusGapsMessage : report.focus.map(area => `• ${area.pillar}: ${siteConfig.url}/services/${area.serviceSlug}`).join("\n");
   const fee = report.tier.recommendedOffer.includes("€750")
     ? "\nThe €750 is credited in full if you continue to the €4,500 Production Reliability Sprint." : "";
   const [operatorInbox, reportEmail] = await Promise.all([

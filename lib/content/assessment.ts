@@ -119,6 +119,13 @@ export const assessmentQuestions: AssessmentQuestion[] = [
 
 export const maxScore = assessmentQuestions.length * 3;
 
+/** Only below-perfect pillars are gaps; preserve questionnaire order on ties. */
+export function selectFocusAreas<T extends { score: number }>(areas: readonly T[]): T[] {
+  return areas.filter(area => area.score < 3).sort((a, b) => a.score - b.score).slice(0, 3);
+}
+
+export const noFocusGapsMessage = "No gaps identified from your answers; validate these results against real evidence.";
+
 export type AssessmentTier = {
   min: number;
   max: number;

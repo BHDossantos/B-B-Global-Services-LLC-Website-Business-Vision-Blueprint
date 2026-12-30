@@ -182,29 +182,30 @@ export const it: Widen<Messages> = {
     },
     pricing: {
       eyebrow: "Progetti e prezzi",
-      title: "Prezzi costruiti intorno ai tuoi obiettivi — non un listino",
-      description:
-        "Ogni progetto è dimensionato sul tuo ambiente, sui tuoi obiettivi e sul tuo budget. Invece di prezzi standard uguali per tutti, ti forniamo una proposta chiara e personalizzata dopo una breve conversazione. La maggior parte dei clienti inizia con un assessment mirato, per poi estendere il lavoro all'implementazione e ai managed services continuativi.",
+      title: "Prezzi chiari per affidabilità e operazioni cloud",
+      description: "Inizia con il Triage in sola lettura, poi scegli un Audit più approfondito o una guida continuativa SRE. Ambito e condizioni sono concordati prima dell'inizio. Gli altri progetti sono quotati separatamente.",
       takeHealthCheck: "Fai il check-up gratuito",
       check: {
         eyebrow: "Inizia da qui",
-        title: "Check di 5 giorni su costi cloud e affidabilità",
-        price: "€750",
-        priceNote: "Prezzo fisso, fatturato prima di iniziare",
-        body: "Analizziamo la tua spesa cloud, l'affidabilità e la pipeline di rilascio, poi ti consegniamo le tre perdite principali ordinate per impatto in euro, con un piano a prezzo fisso per risolverle.",
+        title: "Triage su costi cloud e affidabilità",
+        price: "€1.500",
+        priceNote: "Prezzo fisso; condizioni concordate prima di iniziare",
+        body: "Analizziamo i costi cloud, l'affidabilità e la pipeline di rilascio concordati con accesso in sola lettura, quindi consegniamo un report scritto e ne illustriamo i risultati.",
         deliverables: [
-          "Rischi classificati alti o medi su costi, affidabilità, sicurezza e rilascio",
-          "Una stima in euro per ogni perdita trovata",
-          "Un piano di intervento a prezzo fisso che resta tuo, chiunque lo realizzi",
-          "Una call di 30 minuti con Bruno per discutere i risultati",
+          "Rischi e opportunità supportati da evidenze nell'ambito concordato",
+          "Raccomandazioni ordinate per priorità, con impatto previsto e impegno richiesto",
+          "Un report scritto che rimane tuo, chiunque implementi le modifiche",
+          "Una sessione di presentazione dei risultati",
         ],
-        credit: "I €750 vengono scalati per intero se prosegui con lo Sprint di affidabilità in produzione.",
-        cta: "Prenota una call di 20 minuti",
-        ladderTitle: "Come cresce la collaborazione",
+        guarantee: "Se il Triage non individua almeno 3 modifiche che vale la pena apportare, non lo paghi.",
+        guaranteeScope: "Una modifica valida è una raccomandazione distinta e attuabile, supportata da evidenze dell'ambiente concordato, con benefici e impegno di implementazione spiegati. Ambito e condizioni della valutazione sono concordati prima di iniziare.",
+        cta: "Richiedi il Triage",
+        ladderTitle: "Scegli il servizio",
+        ladderAction: "Richiedi informazioni",
         ladder: [
-          { name: "Check costi cloud e affidabilità", detail: "€750 · 5 giorni" },
-          { name: "Sprint di affidabilità in produzione", detail: "€4.500 · 5 giorni, metà alla firma" },
-          { name: "Gestione operativa", detail: "Mensile, preventivo dopo lo sprint" },
+          { name: "Triage", detail: "€1.500 · analisi in sola lettura e report" },
+          { name: "Audit", detail: "€6.500 · valutazione tecnica più approfondita" },
+          { name: "Responsabile SRE frazionale", detail: "€8.000/mese · guida continuativa dell'affidabilità" },
         ],
       },
       startEyebrow: "Inizia da qui",
@@ -234,8 +235,7 @@ export const it: Widen<Messages> = {
       deliverBody:
         "Esplora ogni servizio nel dettaglio — poi parla con il nostro team per un prezzo su misura del tuo perimetro.",
       ctaHeadline: "Costruiamo un preventivo intorno ai tuoi obiettivi",
-      ctaCopy:
-        "Fai il Check-up Tecnologico gratuito o prenota una breve call — ti consiglieremo il punto di partenza più adatto e ti forniremo una proposta chiara e personalizzata.",
+      ctaCopy: "Fai il Check-up Tecnologico gratuito o invia una richiesta: ti consiglieremo il punto di partenza più adatto e ti forniremo una proposta.",
       ctaButton: "Parla con un esperto",
     },
     about: {
@@ -415,7 +415,7 @@ export const it: Widen<Messages> = {
     // Display labels for select options. The submitted values stay in English
     // (see ContactForm) so lead scoring and CRM fields remain stable.
     services: [
-      "Check su costi cloud e affidabilità (€750)",
+      "Triage (€1.500)",
       "Strategia e advisory",
       "Sviluppo di applicazioni e prodotti",
       "Cloud, DevOps e platform engineering",
@@ -423,6 +423,9 @@ export const it: Widen<Messages> = {
       "Affidabilità, operations e BCDR",
       "IMAC e servizi tecnologici gestiti",
       "Non lo so ancora",
+      "Dati, analytics e AI",
+      "Audit (€6.500)",
+      "Responsabile SRE frazionale (€8.000/mese)",
     ],
     budgets: [
       "Meno di 5.000 €",

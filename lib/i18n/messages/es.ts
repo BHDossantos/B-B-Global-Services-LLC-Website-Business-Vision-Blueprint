@@ -187,29 +187,30 @@ export const es: Widen<Messages> = {
     },
     pricing: {
       eyebrow: "Proyectos y Precios",
-      title: "Precios Construidos en Torno a Tus Objetivos — No un Menú",
-      description:
-        "Cada proyecto se dimensiona según tu entorno, tus objetivos y tu presupuesto. En lugar de tarifas genéricas iguales para todos, te damos una propuesta clara y personalizada tras una breve conversación. La mayoría de los clientes comienzan con una evaluación enfocada y luego avanzan hacia la implementación y los servicios gestionados continuos.",
+      title: "Precios claros para fiabilidad y operaciones cloud",
+      description: "Comienza con un diagnóstico Triage de solo lectura, y elige una auditoría más profunda o dirección SRE continua. El alcance y las condiciones se acuerdan antes de empezar. Los demás proyectos se presupuestan por separado.",
       takeHealthCheck: "Realiza el Diagnóstico Gratuito",
       check: {
         eyebrow: "Empieza aquí",
-        title: "Revisión de 5 días de costes cloud y fiabilidad",
-        price: "€750",
-        priceNote: "Precio fijo, facturado antes de empezar",
-        body: "Revisamos tu factura cloud, la fiabilidad y el pipeline de entrega, y te entregamos las tres fugas principales ordenadas por impacto en euros, con un plan de precio fijo para corregirlas.",
+        title: "Triage de costes cloud y fiabilidad",
+        price: "1.500 €",
+        priceNote: "Precio fijo; condiciones acordadas antes de empezar",
+        body: "Revisamos los costes cloud, la fiabilidad y el proceso de entrega acordados mediante acceso de solo lectura, y entregamos un informe escrito con una explicación de los resultados.",
         deliverables: [
-          "Riesgos clasificados como altos o medios en coste, fiabilidad, seguridad y entrega",
-          "Una estimación en euros de cada fuga encontrada",
-          "Un plan de corrección de precio fijo que es tuyo, lo ejecute quien lo ejecute",
-          "Una llamada de 30 minutos con Bruno para presentar los resultados",
+          "Riesgos y oportunidades respaldados por evidencia dentro del alcance acordado",
+          "Recomendaciones priorizadas con impacto previsto y esfuerzo",
+          "Un informe escrito que conservas, independientemente de quién aplique los cambios",
+          "Una sesión para explicar los resultados",
         ],
-        credit: "Los €750 se descuentan íntegramente si continúas con el Sprint de Fiabilidad en Producción.",
-        cta: "Reserva una llamada de 20 minutos",
-        ladderTitle: "Cómo crece la colaboración",
+        guarantee: "Si el Triage no identifica al menos 3 cambios que merezcan la pena, no pagas por él.",
+        guaranteeScope: "Un cambio válido es una recomendación distinta y aplicable, respaldada por evidencia del entorno acordado, con un beneficio explicado y el esfuerzo de implementación. El alcance y las condiciones de la evaluación se acuerdan antes de empezar.",
+        cta: "Solicitar Triage",
+        ladderTitle: "Elige un servicio",
+        ladderAction: "Solicitar información",
         ladder: [
-          { name: "Revisión de costes cloud y fiabilidad", detail: "€750 · 5 días" },
-          { name: "Sprint de Fiabilidad en Producción", detail: "€4.500 · 5 días, la mitad a la firma" },
-          { name: "Operaciones gestionadas", detail: "Mensual, presupuesto tras el sprint" },
+          { name: "Triage", detail: "1.500 € · revisión de solo lectura e informe" },
+          { name: "Auditoría", detail: "6.500 € · evaluación técnica más profunda" },
+          { name: "Dirección SRE fraccional", detail: "8.000 €/mes · dirección continua de fiabilidad" },
         ],
       },
       startEyebrow: "Empieza Aquí",
@@ -239,8 +240,7 @@ export const es: Widen<Messages> = {
       deliverBody:
         "Explora cualquier servicio para conocer los detalles — y luego habla con nuestro equipo para obtener precios ajustados a tu alcance.",
       ctaHeadline: "Construyamos una Cotización en Torno a Tus Objetivos",
-      ctaCopy:
-        "Realiza el Diagnóstico Tecnológico gratuito o agenda una breve llamada — te recomendaremos el mejor punto de partida y te daremos una propuesta clara y personalizada.",
+      ctaCopy: "Haz el diagnóstico tecnológico gratuito o envía una consulta; te recomendaremos el mejor punto de partida y te facilitaremos una propuesta.",
       ctaButton: "Habla con un Experto",
     },
     about: {
@@ -420,7 +420,7 @@ export const es: Widen<Messages> = {
     // enviados permanecen en inglés (ver ContactForm) para que el lead scoring
     // y los campos del CRM se mantengan estables.
     services: [
-      "Revisión de costes cloud y fiabilidad (€750)",
+      "Triage (1.500 €)",
       "Estrategia y Asesoría",
       "Desarrollo de Aplicaciones y Productos",
       "Cloud, DevOps e Ingeniería de Plataformas",
@@ -428,6 +428,9 @@ export const es: Widen<Messages> = {
       "Confiabilidad, Operaciones y BCDR",
       "IMAC y Servicios Tecnológicos Gestionados",
       "Aún no estoy seguro",
+      "Datos, Analítica e IA",
+      "Auditoría (6.500 €)",
+      "Dirección SRE fraccional (8.000 €/mes)",
     ],
     budgets: [
       "Menos de 5.000 €",

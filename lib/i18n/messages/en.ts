@@ -178,29 +178,30 @@ export const en = {
     },
     pricing: {
       eyebrow: "Engagements & Pricing",
-      title: "Pricing Built Around Your Goals — Not a Menu",
-      description:
-        "Every engagement is scoped to your environment, goals, and budget. Rather than one-size-fits-all price tags, we give you a clear, custom proposal after a short conversation. Most clients start with a focused assessment, then expand into implementation and ongoing managed services.",
+      title: "Clear Pricing for Reliability and Cloud Operations",
+      description: "Start with a read-only Triage, then choose a deeper Audit or ongoing SRE leadership. Scope and terms are agreed before work begins. Other projects are quoted separately.",
       takeHealthCheck: "Take the Free Health Check",
       check: {
         eyebrow: "Start here",
-        title: "5-day Cloud Cost and Reliability Check",
-        price: "€750",
-        priceNote: "Fixed fee, invoiced before we start",
-        body: "We review your cloud bill, reliability and delivery pipeline, then hand you the top three leaks ranked by euro impact, with a fixed-price plan to fix them.",
+        title: "Cloud Cost and Reliability Triage",
+        price: "€1,500",
+        priceNote: "Fixed fee; terms agreed before work begins",
+        body: "We review the agreed cloud costs, reliability and delivery pipeline using read-only access, then provide a written report and walk-through.",
         deliverables: [
-          "Risks ranked high or medium across cost, reliability, security and delivery",
-          "A euro estimate for each leak we find",
-          "A fixed-price fix plan you keep, whoever builds it",
-          "A 30-minute readout call with Bruno",
+          "Evidence-backed risks and opportunities within the agreed scope",
+          "Prioritized recommendations with expected impact and effort",
+          "A written report you keep, whoever makes the changes",
+          "A walk-through of the findings",
         ],
-        credit: "The €750 is credited in full if you go on to the Production Reliability Sprint.",
-        cta: "Book a 20-minute call",
-        ladderTitle: "How engagements grow",
+        guarantee: "If the Triage doesn't find at least 3 changes worth making, you don't pay for it.",
+        guaranteeScope: "A qualifying change is a distinct, actionable recommendation supported by evidence from the agreed environment, with an explained benefit and implementation effort. Scope and assessment terms are agreed before work starts.",
+        cta: "Request Triage",
+        ladderTitle: "Choose an engagement",
+        ladderAction: "Request details",
         ladder: [
-          { name: "Cloud Cost and Reliability Check", detail: "€750 · 5 days" },
-          { name: "Production Reliability Sprint", detail: "€4,500 · 5 days, half on signature" },
-          { name: "Managed operations", detail: "Monthly, quoted after the sprint" },
+          { name: "Triage", detail: "€1,500 · read-only review and report" },
+          { name: "Audit", detail: "€6,500 · deeper technical assessment" },
+          { name: "Fractional Head of SRE", detail: "€8,000/month · ongoing reliability leadership" },
         ],
       },
       startEyebrow: "More Ways to Start",
@@ -230,8 +231,7 @@ export const en = {
       deliverBody:
         "Explore any service for details — then talk to our team for pricing tailored to your scope.",
       ctaHeadline: "Let's Build a Quote Around Your Goals",
-      ctaCopy:
-        "Take the free Technology Health Check or book a short call — we'll recommend the right starting point and give you a clear, custom proposal.",
+      ctaCopy: "Take the free Technology Health Check or send an inquiry — we'll recommend the right starting point and provide a proposal.",
       ctaButton: "Talk to an Expert",
     },
     about: {
@@ -409,7 +409,7 @@ export const en = {
     // Display labels for select options. The submitted values stay in English
     // (see ContactForm) so lead scoring and CRM fields remain stable.
     services: [
-      "€750 Cloud Cost and Reliability Check",
+      "Triage (€1,500)",
       "Strategy & Advisory",
       "Application & Product Development",
       "Cloud, DevOps & Platform Engineering",
@@ -417,6 +417,9 @@ export const en = {
       "Reliability, Operations & BCDR",
       "IMAC & Managed Technology Services",
       "Not sure yet",
+      "Data, Analytics & AI",
+      "Audit (€6,500)",
+      "Fractional Head of SRE (€8,000/month)",
     ],
     budgets: [
       "Under €5,000",

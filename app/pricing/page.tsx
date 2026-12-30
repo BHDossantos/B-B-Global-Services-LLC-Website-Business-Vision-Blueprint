@@ -7,12 +7,13 @@ import { CTABanner } from "@/components/CTABanner";
 import { Icon } from "@/components/Icon";
 import { siteConfig } from "@/lib/siteConfig";
 import { localizedServices, localizedSiteContent } from "@/lib/content/i18n";
+import { pricingInquiryHref } from "@/lib/pricing-inquiry";
 import { getMessages } from "@/lib/i18n";
 
 export const metadata: Metadata = {
-  title: "Engagements & Pricing — Start With a €750 Cloud Cost and Reliability Check",
+  title: "Engagements & Pricing — Triage, Audit & Fractional SRE",
   description:
-    "Start with a fixed-fee 5-day Cloud Cost and Reliability Check for €750, credited in full to the €4,500 Production Reliability Sprint. Larger projects and managed services are quoted to fit.",
+    "Read-only Triage (€1,500), Audit (€6,500) and Fractional Head of SRE (€8,000/month). Scope and terms agreed before work starts.",
 };
 
 // The flagship packaged ways to start, with the first featured.
@@ -59,8 +60,9 @@ export default async function PricingPage() {
                 </li>
               ))}
             </ul>
-            <p className="mt-6 text-sm font-semibold text-accent-300">{t.check.credit}</p>
-            <Button href={siteConfig.bookingUrl} external className="mt-6">
+            <p className="mt-6 text-sm font-semibold text-accent-300">{t.check.guarantee}</p>
+            <p className="mt-2 text-sm text-navy-100">{t.check.guaranteeScope}</p>
+            <Button href={pricingInquiryHref(0)} className="mt-6">
               {t.check.cta}
             </Button>
           </div>
@@ -75,6 +77,9 @@ export default async function PricingPage() {
                   <span>
                     <span className="block text-sm font-semibold text-white">{step.name}</span>
                     <span className="block text-sm text-navy-200">{step.detail}</span>
+                    <Link href={pricingInquiryHref(i)} className="mt-1 inline-block text-sm font-semibold text-accent-300 underline">
+                      {t.check.ladderAction}<span className="sr-only">: {step.name}</span>
+                    </Link>
                   </span>
                 </li>
               ))}

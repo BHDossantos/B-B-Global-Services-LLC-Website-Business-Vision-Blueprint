@@ -8,10 +8,12 @@ export async function CTABanner({
   headline,
   copy,
   buttonLabel,
+  bookingHref = siteConfig.bookingUrl,
 }: {
   headline?: string;
   copy?: string;
   buttonLabel?: string;
+  bookingHref?: string;
 }) {
   const activeLocale = await readActiveLocale();
   const m = getMessages(activeLocale);
@@ -37,7 +39,7 @@ export async function CTABanner({
             </h2>
             <p className="mt-4 text-lg leading-relaxed text-navy-200">{finalCopy}</p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <Button href={siteConfig.bookingUrl} external>
+              <Button href={bookingHref} external>
                 {finalButton} <Icon name="arrow" className="h-4 w-4" />
               </Button>
               <Button href="/assessment" variant="ghost" className="border-white/25 text-white hover:bg-white/10">

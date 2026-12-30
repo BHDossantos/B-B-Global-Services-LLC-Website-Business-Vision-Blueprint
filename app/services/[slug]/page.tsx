@@ -14,6 +14,7 @@ import { localizedService, localizedServices } from "@/lib/content/i18n";
 import { getMessages } from "@/lib/i18n";
 import { getServiceFaqs } from "@/lib/content/service-faqs";
 import { siteConfig } from "@/lib/siteConfig";
+import { serviceBookingHref, serviceContactHref } from "@/lib/service-inquiry";
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
@@ -42,6 +43,8 @@ export default async function ServicePillarPage({
   const service = localizedService((await params).slug, activeLocale);
   if (!service) notFound();
 
+  const bookingHref = serviceBookingHref(siteConfig.bookingUrl, service.slug);
+  const proposalHref = serviceContactHref(service.slug);
   const m = getMessages(activeLocale);
   const t = m.detail.service;
   const others = localizedServices(activeLocale).filter((s) => s.slug !== service.slug);
@@ -71,10 +74,10 @@ export default async function ServicePillarPage({
           { name: service.title },
         ]}
       >
-        <Button href={siteConfig.bookingUrl} external>
+        <Button href={bookingHref} external>
           {m.cta.bookConsultation}
         </Button>
-        <Button href={`/contact?service=${encodeURIComponent(service.slug)}`} variant="ghost" className="border-white/25 text-white hover:bg-white/10">
+        <Button href={proposalHref} variant="ghost" className="border-white/25 text-white hover:bg-white/10">
           {m.common.requestProposal}
         </Button>
       </PageHeader>
@@ -114,11 +117,11 @@ export default async function ServicePillarPage({
                   </li>
                 ))}
               </ul>
-              <Button href={siteConfig.bookingUrl} external className="mt-6 w-full">
+              <Button href={bookingHref} external className="mt-6 w-full">
                 {m.cta.talkToTeam} <Icon name="arrow" className="h-4 w-4" />
               </Button>
               <Link
-                href={`/contact?service=${encodeURIComponent(service.slug)}`}
+                href={proposalHref}
                 className="mt-3 inline-flex w-full items-center justify-center text-sm font-semibold text-accent-600 hover:text-accent-700"
               >
                 {m.common.requestCustomQuote}
@@ -161,7 +164,7 @@ export default async function ServicePillarPage({
         </Section>
       )}
 
-      <CTABanner />
+      <CTABanner bookingHref={bookingHref} />
     </>
   );
 }

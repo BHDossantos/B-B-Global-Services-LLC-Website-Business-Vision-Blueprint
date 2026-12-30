@@ -222,3 +222,49 @@ test('private contact recipient overrides legacy config only for contact lead no
   assert.deepEqual(JSON.parse(assessment.calls[0].options.body).to, ['team@example.test']);
   assert.deepEqual(JSON.parse(assessment.calls[1].options.body).to, [valid.email]);
 });
+
+test('no SMS selection or incomplete proof remains clearly ineligible in email, CRM and webhook', async () => {
+  const env = { ...emailEnv, HUBSPOT_PORTAL_ID: 'test', HUBSPOT_FORM_GUID: 'form', CONTACT_WEBHOOK_URL: 'https://receiver.example.test' };
+  const variants = [
+    { formType: 'insurance-quote', quoteType: 'Commercial', phone: '+16035550100' },
+    { phone: '+16035550100', smsConsent: false, consentText: 'Unselected' },
+    { phone: '+16035550100', smsConsent: true, consentText: '   ' },
+    { smsConsent: true, consentText: 'No phone' },
+  ];
+  for (const variant of variants) {
+    const r = route(env, async url => url.includes('hsforms') ? Response.json({ inlineMessage: 'accepted' }) :
+      url.includes('receiver.example.test') ? Response.json({ accepted: true, receiptId: 'test' }) : Response.json({ id: 'accepted' }));
+    assert.equal((await r.submit({ ...valid, ...variant })).status, 200);
+    const email = JSON.parse(r.calls.find(c => c.url.includes('resend.com')).options.body);
+    const crm = JSON.parse(r.calls.find(c => c.url.includes('hsforms')).options.body);
+    const webhook = JSON.parse(r.calls.find(c => c.url.includes('receiver.example.test')).options.body);
+    assert.match(email.html, /NOT GRANTED \/ INCOMPLETE — do not send SMS/);
+    const message = crm.fields.find(f => f.name === 'message').value;
+    assert.match(message, /NOT GRANTED \/ INCOMPLETE — do not send SMS/);
+    assert.match(message, /Submitted at: \d{4}-\d{2}-\d{2}T/);
+    assert.ok(message.endsWith(valid.message));
+    assert.equal(webhook.smsConsent, false);
+    assert.equal(webhook.consentText, '');
+  }
+});
+
+test('client-reported positive consent forwards disclosure and timestamp without asserting verified permission', async () => {
+  const env = { ...emailEnv, HUBSPOT_PORTAL_ID: 'test', HUBSPOT_FORM_GUID: 'form', CONTACT_WEBHOOK_URL: 'https://receiver.example.test' };
+  const r = route(env, async url => url.includes('hsforms') ? Response.json({ inlineMessage: 'accepted' }) :
+    url.includes('receiver.example.test') ? Response.json({ accepted: true, receiptId: 'test' }) : Response.json({ id: 'accepted' }));
+  const disclosure = 'I agree to <test> optional SMS';
+  assert.equal((await r.submit({ ...valid, formType: 'insurance-quote', quoteType: 'Commercial', phone: '+16035550100', smsConsent: true, consentText: disclosure })).status, 200);
+  const email = JSON.parse(r.calls.find(c => c.url.includes('resend.com')).options.body);
+  const crm = JSON.parse(r.calls.find(c => c.url.includes('hsforms')).options.body);
+  const webhook = JSON.parse(r.calls.find(c => c.url.includes('receiver.example.test')).options.body);
+  assert.match(email.html, /REPORTED YES — verify explicit opt-in and current permission before SMS/);
+  assert.match(email.html, /Client-reported consent disclosure/);
+  assert.ok(email.html.includes('&lt;test&gt;'));
+  const message = crm.fields.find(f => f.name === 'message').value;
+  assert.match(message, /REPORTED YES — verify explicit opt-in and current permission before SMS/);
+  assert.ok(message.includes(disclosure));
+  assert.ok(message.includes(webhook.submittedAt));
+  assert.ok(message.endsWith(valid.message));
+  assert.equal(webhook.smsConsent, true);
+  assert.equal(webhook.consentText, disclosure);
+});

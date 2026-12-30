@@ -78,7 +78,7 @@ export const en = {
     insuranceEyebrow: "Insurance Quotes",
     insuranceTitle: "Need an Insurance Quote? We'll Follow Up Personally.",
     insuranceBody:
-      "Alongside our technology and fintech work, B&B Global Services helps people and businesses request insurance quotes and information. You tell us what you need covered and give us your phone number; a member of our team then follows up by phone call, text message, or email about your request, and we work with licensed insurance brokers to get you options. Message frequency varies, msg & data rates may apply, and you can reply STOP at any time to opt out or HELP for help.",
+      "Alongside our technology and fintech work, B&B Global Services helps people and businesses request insurance quotes and information. You tell us what you need covered and give us your phone number; a member of our team then follows up by email or phone, and by text only with separate opt-in and verified permission about your request, and we work with licensed insurance brokers to get you options. Message frequency varies, msg & data rates may apply, and you can reply STOP at any time to opt out or HELP for help.",
     insuranceCta: "Request an Insurance Quote",
     faqEyebrow: "FAQ",
     faqTitle: "Common Questions",
@@ -308,7 +308,7 @@ export const en = {
       eyebrow: "Contact",
       title: "Schedule a Discovery Call",
       description:
-        "Request a quote or consultation and our team will follow up about your request — by phone, email, or text if you share your number. Whether you're building an app, modernizing cloud, improving security, supporting your workforce, or preparing for disaster recovery — let's talk.",
+        "Request a quote or consultation and our team will follow up about your request — by email or phone, and by text only with separate opt-in and verified permission. Whether you're building an app, modernizing cloud, improving security, supporting your workforce, or preparing for disaster recovery — let's talk.",
       bookDirectTitle: "Prefer to book directly?",
       bookDirectBody: "Grab a time that works for you and we'll come prepared.",
       bookOnCalendly: "Book on Calendly",
@@ -331,7 +331,7 @@ export const en = {
     eyebrow: "Insurance Quotes",
     title: "Request an Insurance Quote",
     description:
-      "Tell us what you need covered and how to reach you. B&B Global Services works with licensed insurance brokers to get you a quote, and a member of our team follows up by phone, text, or email about your request.",
+      "Tell us what you need covered and how to reach you. B&B Global Services works with licensed insurance brokers to get you a quote, and a member of our team follows up by email or phone, and by text only with separate opt-in and verified permission about your request.",
     formTitle: "Request your quote",
     formIntro: "Takes about a minute. No obligation, and your information is never sold.",
     nameLabel: "Name",
@@ -361,7 +361,7 @@ export const en = {
     sending: "Sending…",
     // VERBATIM — carrier-verified SMS opt-in disclosure. Do not edit.
     smsConsent:
-      "By providing your phone number and submitting this form, you agree to receive calls and text messages from B&B Global Services about your insurance quote/request. Message frequency varies. Msg & data rates may apply. Reply STOP to opt out, HELP for help.",
+      "Optional: Yes, I agree to receive calls and text messages from B&B Global Services about my insurance quote/request. Message frequency varies. Msg & data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of any purchase, and you can send this request without it.",
     legalIntro: "Read our",
     privacyPolicy: "Privacy Policy",
     termsOfService: "Terms & Conditions",
@@ -369,7 +369,7 @@ export const en = {
       "Insurance quotes and coverage are provided through licensed insurance brokers we partner with. B&B Global Services is not an insurer.",
     successTitle: "Thanks — your quote request is in.",
     successBody:
-      "A member of our team will follow up shortly by phone, text, or email about your insurance quote. If you asked us to text you, reply STOP at any time to opt out, or HELP for help.",
+      "A member of our team will follow up shortly by email or phone, and by text only with separate opt-in and verified permission about your insurance quote. If you asked us to text you, reply STOP at any time to opt out, or HELP for help.",
     errorGeneric: "Something went wrong. Please try again or call us.",
     stepsTitle: "How it works",
     steps: [
@@ -378,8 +378,8 @@ export const en = {
         body: "Fill out the short form with your name, email, phone number, and what you need covered.",
       },
       {
-        title: "We follow up by call or text",
-        body: "A member of our team contacts you about your request — by phone call, text message, or email — to confirm details and answer questions.",
+        title: "We follow up about your request",
+        body: "A member of our team contacts you about your request — by email or phone, and by text only with separate opt-in and verified permission — to confirm details and answer questions.",
       },
       {
         title: "You get your quote",
@@ -434,11 +434,11 @@ export const en = {
     errorGeneric: "Something went wrong.",
     successTitle: "Thank you — we'll be in touch shortly.",
     successBody:
-      "A member of our team will follow up within one business day — by phone, email, or text — to schedule your discovery call.",
+      "A member of our team will follow up within one business day — by email or phone, and by text only with separate opt-in and verified permission — to schedule your discovery call.",
     // Carrier-required SMS consent disclosure. Keep this English text EXACT —
     // Twilio/carriers verify it verbatim during toll-free SMS verification.
     smsConsent:
-      "By providing your phone number and submitting this form, you agree to receive calls and text messages from B&B Global Services LLC about your request. Message frequency varies. Msg & data rates may apply. Reply STOP to opt out, HELP for help.",
+      "Optional: Yes, I agree to receive calls and text messages from B&B Global Services LLC about my request. Message frequency varies. Msg & data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of any purchase, and you can send this request without it.",
     consent:
       "By submitting, you agree to be contacted about your inquiry. We respect your privacy and never share your information.",
     privacyPolicy: "Privacy Policy",

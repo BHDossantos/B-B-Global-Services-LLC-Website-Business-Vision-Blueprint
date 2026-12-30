@@ -14,10 +14,11 @@ const inputClass =
 const labelClass = "block text-sm font-medium text-navy-800";
 
 /**
- * Insurance quote request form. The SMS consent disclosure sits directly above
- * the submit button and is submitted with the lead (`smsConsent` +
- * `consentText`) so the exact wording the person agreed to is recorded with a
- * timestamp — the proof of express written consent TCPA and carriers require.
+ * Insurance quote request form. SMS consent is a separate, unticked, OPTIONAL
+ * checkbox directly above the submit button (carriers reject forms where texting
+ * consent is required to submit, Twilio error 30923). Only when it is ticked is
+ * `smsConsent` + `consentText` sent, so the exact wording the person agreed
+ * to is recorded with a timestamp as proof of express written consent.
  */
 export function QuoteForm({ t }: { t: Messages["quote"] }) {
   const [status, setStatus] = useState<Status>("idle");
@@ -29,7 +30,8 @@ export function QuoteForm({ t }: { t: Messages["quote"] }) {
     setError("");
 
     const form = e.currentTarget;
-    const data = Object.fromEntries(new FormData(form).entries());
+    const { sms_consent, ...data } = Object.fromEntries(new FormData(form).entries());
+    const smsConsent = sms_consent === "on";
 
     // Honeypot: bots fill hidden fields.
     if (data.company_website) {
@@ -45,8 +47,8 @@ export function QuoteForm({ t }: { t: Messages["quote"] }) {
         body: JSON.stringify({
           ...data,
           formType: "insurance-quote",
-          smsConsent: true,
-          consentText: t.smsConsent,
+          smsConsent,
+          ...(smsConsent ? { consentText: t.smsConsent } : {}),
         }),
       });
       if (!res.ok) {
@@ -165,11 +167,12 @@ export function QuoteForm({ t }: { t: Messages["quote"] }) {
         <p className="mt-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>
       )}
 
-      {/* SMS consent disclosure — carrier-verified wording, kept directly
-          adjacent to the submit button. Do not reword or relocate. */}
-      <p className="mt-6 rounded-lg border border-navy-100 bg-navy-50 p-4 text-xs leading-relaxed text-navy-700">
-        {t.smsConsent}
-      </p>
+      {/* SMS consent: separate, unticked and optional, kept directly adjacent to
+          the submit button. Leaving it blank still submits the request. */}
+      <label className="mt-6 flex items-start gap-3 rounded-lg border border-navy-100 bg-navy-50 p-4 text-xs leading-relaxed text-navy-700">
+        <input type="checkbox" name="sms_consent" className="mt-0.5 h-4 w-4 shrink-0" />
+        <span>{t.smsConsent}</span>
+      </label>
 
       <button
         type="submit"

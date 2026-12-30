@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
 import { siteConfig } from "@/lib/siteConfig";
 import { rateLimited } from "@/lib/rateLimit";
+import { en } from "@/lib/i18n/messages/en";
+import { es } from "@/lib/i18n/messages/es";
+import { it } from "@/lib/i18n/messages/it";
+import { pt } from "@/lib/i18n/messages/pt";
 
 export const runtime = "nodejs";
 
@@ -41,11 +45,33 @@ type Lead = {
   quoteType: string;
   smsConsent: boolean;
   consentText: string;
+  consentLocale: string;
+  consentVersion: string;
+  consentPhone: string;
+  /** Intake is not a durable authorization to text. */
+  smsSendAllowed: false;
   submittedAt: string;
 };
 
 /** Best-effort per-IP limit: 5 submissions per 10 minutes per instance. */
 const CONTACT_LIMIT = 5;
+const CONSENT_CATALOG_VERSION = "optional-sms-catalog-v1";
+const CONSENT_CATALOG = { en, es, it, pt };
+
+/** Exact current catalog match and E.164-shaped number only; client assertion
+ * is still unverified. Do not infer a country code or prove phone ownership.
+ */
+function reportedConsent(data: ContactPayload) {
+  const phone = (data.phone || "").trim().replace(/[ ().-]/g, "");
+  const form = data.formType || "contact";
+  if (data.smsConsent !== true || !/^\+[1-9]\d{7,14}$/.test(phone) ||
+      (form !== "contact" && form !== "insurance-quote")) return null;
+  for (const [locale, catalog] of Object.entries(CONSENT_CATALOG)) {
+    const text = form === "insurance-quote" ? catalog.quote.smsConsent : catalog.form.smsConsent;
+    if (data.consentText === text) return { phone, locale, text };
+  }
+  return null;
+}
 const CONTACT_WINDOW_MS = 10 * 60 * 1000;
 
 export async function POST(request: Request) {
@@ -97,6 +123,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: errors.join(" ") }, { status: 422 });
   }
 
+  const consent = reportedConsent(data);
   const lead: Lead = {
     name: data.name!.trim(),
     company: data.company?.trim() || "",
@@ -111,8 +138,15 @@ export async function POST(request: Request) {
       (data.quoteType ? `Insurance quote request: ${data.quoteType}` : "Insurance quote request"),
     formType: data.formType?.trim() || "contact",
     quoteType: data.quoteType?.trim() || "",
-    smsConsent: data.smsConsent === true,
-    consentText: data.consentText?.trim() || "",
+    // An unchecked or incomplete form must not confer SMS consent. The
+    // submitted flag/disclosure are evidence reported by the client, not
+    // independent proof of an explicit opt-in.
+    smsConsent: consent !== null,
+    consentText: consent?.text || "",
+    consentLocale: consent?.locale || "",
+    consentVersion: consent ? CONSENT_CATALOG_VERSION : "",
+    consentPhone: consent?.phone || "",
+    smsSendAllowed: false,
     submittedAt: new Date().toISOString(),
   };
 
@@ -151,6 +185,16 @@ export async function POST(request: Request) {
   }
 
   return NextResponse.json({ ok: true });
+}
+
+/** Preserve the same explicit consent status in both human-facing destinations.
+ * A positive report must still be checked against an approved opt-in form and
+ * send-time consent/revocation controls before any SMS is sent.
+ */
+function consentSummary(lead: Lead): string {
+  return lead.smsConsent
+    ? "REPORTED YES — verify explicit opt-in and current permission before SMS"
+    : "NOT GRANTED / INCOMPLETE — do not send SMS";
 }
 
 function privateContactRecipient(lead: Lead): string | undefined {
@@ -236,7 +280,7 @@ async function sendEmailNotification(lead: Lead, score: LeadScore): Promise<bool
     ["Form", lead.formType],
     [
       "SMS/calls consent",
-      lead.smsConsent ? `YES — agreed ${lead.submittedAt}` : "",
+      consentSummary(lead),
     ],
   ]
     .filter(([, v]) => v)
@@ -264,7 +308,7 @@ async function sendEmailNotification(lead: Lead, score: LeadScore): Promise<bool
       )}</p>
       ${
         lead.smsConsent && lead.consentText
-          ? `<h3 style="color:#0a1429;margin-top:20px">Consent disclosure shown</h3>
+          ? `<h3 style="color:#0a1429;margin-top:20px">Client-reported consent disclosure</h3>
       <p style="font-size:12px;color:#475569;border-left:3px solid #13a3a3;padding-left:10px">${escapeHtml(
         lead.consentText
       )}</p>`
@@ -368,7 +412,17 @@ async function submitToHubSpot(lead: Lead): Promise<boolean> {
     { name: "email", value: lead.email },
     { name: "company", value: lead.company },
     { name: "phone", value: lead.phone },
-    { name: "message", value: lead.message },
+    // Use the existing message field instead of assuming that new custom CRM
+    // properties are already configured. Put the server-generated status first,
+    // separately from the visitor's text. Never treat a phone number as consent.
+    { name: "message", value: [
+      "Intake consent record (server summary)",
+      `SMS/calls: ${consentSummary(lead)}`,
+      `Submitted at: ${lead.submittedAt}`,
+      ...(lead.smsConsent ? [`Client-reported disclosure: ${lead.consentText}`] : []),
+      "--- Visitor message ---",
+      lead.message,
+    ].join("\n") },
     // Custom properties — create these in HubSpot or remove if unused.
     { name: "company_size", value: lead.companySize },
     { name: "service_needed", value: lead.service },

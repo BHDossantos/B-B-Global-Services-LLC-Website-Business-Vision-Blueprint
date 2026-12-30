@@ -20,7 +20,7 @@ export const it: Widen<Messages> = {
     global: "Delivery globale",
   },
   cta: {
-    bookConsultation: "Prenota una consulenza",
+    bookConsultation: "Richiedi una consulenza",
     exploreServices: "Scopri i servizi",
     freeHealthCheck: "Check-up tecnologico gratuito",
     talkToTeam: "Parla con il nostro team",
@@ -28,7 +28,7 @@ export const it: Widen<Messages> = {
     viewAllServices: "Vedi tutti i servizi",
     learnMore: "Scopri di più",
     getStarted: "Inizia ora",
-    scheduleConsultation: "Fissa una consulenza",
+    scheduleConsultation: "Richiedi una consulenza",
     readArticle: "Leggi l'articolo",
     startFreeCheck: "Avvia il check-up gratuito",
   },
@@ -310,9 +310,9 @@ export const it: Widen<Messages> = {
     },
     contact: {
       eyebrow: "Contatti",
-      title: "Fissa una discovery call",
+      title: "Richiedi una prima chiamata",
       description:
-        "Richiedi un preventivo o una consulenza e il nostro team ti ricontatterà in merito alla tua richiesta — per telefono, email o SMS se condividi il tuo numero. Che tu stia sviluppando un'app, modernizzando il cloud, rafforzando la sicurezza, supportando il tuo personale o preparandoti al disaster recovery — parliamone.",
+        "Raccontaci di cosa hai bisogno. Richiedi una prima chiamata, un preventivo o una valutazione e il nostro team ti ricontatterà.",
       bookDirectTitle: "Preferisci prenotare direttamente?",
       bookDirectBody: "Scegli l'orario che preferisci e arriveremo preparati.",
       bookOnCalendly: "Prenota su Calendly",
@@ -435,12 +435,12 @@ export const it: Widen<Messages> = {
     ],
     timelines: ["Subito", "1–3 mesi", "3–6 mesi", "Oltre 6 mesi", "Sto solo esplorando"],
     messagePlaceholder: "Raccontaci i tuoi obiettivi, i tuoi sistemi e il problema che vorresti risolvere.",
-    submit: "Fissa una discovery call",
+    submit: "Richiedi una prima chiamata",
     sending: "Invio in corso…",
     errorGeneric: "Si è verificato un errore.",
-    successTitle: "Grazie — ti ricontatteremo a breve.",
+    successTitle: "Grazie, abbiamo ricevuto la tua richiesta.",
     successBody:
-      "Un membro del nostro team ti ricontatterà entro un giorno lavorativo — per telefono, email o SMS — per fissare la tua discovery call.",
+      "La chiamata non è ancora prenotata. Ti ricontatteremo per concordare un orario.",
     smsConsent:
       "Fornendo il tuo numero di telefono e inviando questo modulo, accetti di ricevere chiamate e messaggi di testo da B&B Global Services LLC in merito alla tua richiesta. La frequenza dei messaggi varia. Possono essere applicate tariffe per messaggi e dati. Rispondi STOP per annullare l'iscrizione o HELP per assistenza.",
     consent:

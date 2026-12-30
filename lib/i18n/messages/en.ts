@@ -16,7 +16,7 @@ export const en = {
     global: "Global Delivery",
   },
   cta: {
-    bookConsultation: "Book a Consultation",
+    bookConsultation: "Request a consultation",
     exploreServices: "Explore Services",
     freeHealthCheck: "Free Technology Health Check",
     talkToTeam: "Talk to Our Team",
@@ -24,7 +24,7 @@ export const en = {
     viewAllServices: "View all services",
     learnMore: "Learn more",
     getStarted: "Get Started",
-    scheduleConsultation: "Schedule a Consultation",
+    scheduleConsultation: "Request a consultation",
     readArticle: "Read article",
     startFreeCheck: "Start the Free Check",
   },
@@ -306,9 +306,9 @@ export const en = {
     },
     contact: {
       eyebrow: "Contact",
-      title: "Schedule a Discovery Call",
+      title: "Request a discovery call",
       description:
-        "Request a quote or consultation and our team will follow up about your request — by phone, email, or text if you share your number. Whether you're building an app, modernizing cloud, improving security, supporting your workforce, or preparing for disaster recovery — let's talk.",
+        "Tell us about your goals and systems. Request a discovery call, a quote, or an assessment, and our team will follow up.",
       bookDirectTitle: "Prefer to book directly?",
       bookDirectBody: "Grab a time that works for you and we'll come prepared.",
       bookOnCalendly: "Book on Calendly",
@@ -429,12 +429,12 @@ export const en = {
     ],
     timelines: ["Immediately", "1–3 months", "3–6 months", "6+ months", "Just exploring"],
     messagePlaceholder: "Tell us about your goals, systems, and the problem you'd like to solve.",
-    submit: "Schedule a Discovery Call",
+    submit: "Request a discovery call",
     sending: "Sending…",
     errorGeneric: "Something went wrong.",
-    successTitle: "Thank you — we'll be in touch shortly.",
+    successTitle: "Thanks, we received your request.",
     successBody:
-      "A member of our team will follow up within one business day — by phone, email, or text — to schedule your discovery call.",
+      "No call has been booked yet. Our team will follow up to arrange a time.",
     // Carrier-required SMS consent disclosure. Keep this English text EXACT —
     // Twilio/carriers verify it verbatim during toll-free SMS verification.
     smsConsent:

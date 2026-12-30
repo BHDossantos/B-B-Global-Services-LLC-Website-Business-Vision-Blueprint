@@ -25,7 +25,7 @@ export const es: Widen<Messages> = {
     global: "Entrega Global",
   },
   cta: {
-    bookConsultation: "Agenda una Consultoría",
+    bookConsultation: "Solicita una consultoría",
     exploreServices: "Explora los Servicios",
     freeHealthCheck: "Diagnóstico Tecnológico Gratuito",
     talkToTeam: "Habla con Nuestro Equipo",
@@ -33,7 +33,7 @@ export const es: Widen<Messages> = {
     viewAllServices: "Ver todos los servicios",
     learnMore: "Saber más",
     getStarted: "Comenzar",
-    scheduleConsultation: "Programa una Consultoría",
+    scheduleConsultation: "Solicita una consultoría",
     readArticle: "Leer artículo",
     startFreeCheck: "Inicia el Diagnóstico Gratuito",
   },
@@ -315,9 +315,9 @@ export const es: Widen<Messages> = {
     },
     contact: {
       eyebrow: "Contacto",
-      title: "Programa una Llamada de Descubrimiento",
+      title: "Solicita una llamada inicial",
       description:
-        "Solicita una cotización o consultoría y nuestro equipo te contactará sobre tu solicitud — por teléfono, correo o mensaje de texto si compartes tu número. Ya sea que estés construyendo una aplicación, modernizando tu cloud, mejorando la seguridad, dando soporte a tu personal o preparándote para la recuperación ante desastres — hablemos.",
+        "Cuéntanos qué necesitas. Solicita una llamada inicial, un presupuesto o una evaluación, y nuestro equipo se pondrá en contacto contigo.",
       bookDirectTitle: "¿Prefieres reservar directamente?",
       bookDirectBody: "Elige un horario que te convenga y llegaremos preparados.",
       bookOnCalendly: "Reserva en Calendly",
@@ -440,12 +440,12 @@ export const es: Widen<Messages> = {
     ],
     timelines: ["De inmediato", "1–3 meses", "3–6 meses", "Más de 6 meses", "Solo explorando"],
     messagePlaceholder: "Cuéntanos sobre tus objetivos, tus sistemas y el problema que te gustaría resolver.",
-    submit: "Programa una Llamada de Descubrimiento",
+    submit: "Solicita una llamada inicial",
     sending: "Enviando…",
     errorGeneric: "Algo salió mal.",
-    successTitle: "Gracias — nos pondremos en contacto muy pronto.",
+    successTitle: "Gracias, recibimos tu solicitud.",
     successBody:
-      "Un miembro de nuestro equipo te contactará dentro de un día hábil — por teléfono, correo o mensaje de texto — para programar tu llamada de descubrimiento.",
+      "Aún no se ha reservado ninguna llamada. Nuestro equipo se pondrá en contacto contigo para acordar un horario.",
     smsConsent:
       "Al proporcionar tu número de teléfono y enviar este formulario, aceptas recibir llamadas y mensajes de texto de B&B Global Services LLC sobre tu solicitud. La frecuencia de los mensajes varía. Pueden aplicarse tarifas de mensajes y datos. Responde STOP para darte de baja o HELP para obtener ayuda.",
     consent:

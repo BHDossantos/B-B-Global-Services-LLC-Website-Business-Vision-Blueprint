@@ -312,7 +312,7 @@ export const it: Widen<Messages> = {
       eyebrow: "Contatti",
       title: "Fissa una discovery call",
       description:
-        "Richiedi un preventivo o una consulenza e il nostro team ti ricontatterà in merito alla tua richiesta — per telefono, email o SMS se condividi il tuo numero. Che tu stia sviluppando un'app, modernizzando il cloud, rafforzando la sicurezza, supportando il tuo personale o preparandoti al disaster recovery — parliamone.",
+        "Richiedi un preventivo o una consulenza e il nostro team ti ricontatterà in merito alla tua richiesta — via email o telefono, e via SMS solo con consenso separato e autorizzazione verificata. Che tu stia sviluppando un'app, modernizzando il cloud, rafforzando la sicurezza, supportando il tuo personale o preparandoti al disaster recovery — parliamone.",
       bookDirectTitle: "Preferisci prenotare direttamente?",
       bookDirectBody: "Scegli l'orario che preferisci e arriveremo preparati.",
       bookOnCalendly: "Prenota su Calendly",
@@ -335,7 +335,7 @@ export const it: Widen<Messages> = {
     eyebrow: "Preventivi assicurativi",
     title: "Richiedi un preventivo assicurativo",
     description:
-      "Dicci cosa vuoi assicurare e come contattarti. B&B Global Services collabora con broker assicurativi autorizzati per ottenerti un preventivo e un membro del nostro team ti ricontatta per telefono, SMS o email in merito alla tua richiesta.",
+      "Dicci cosa vuoi assicurare e come contattarti. B&B Global Services collabora con broker assicurativi autorizzati per ottenerti un preventivo e un membro del nostro team ti ricontatta via email o telefono, e via SMS solo con consenso separato e autorizzazione verificata in merito alla tua richiesta.",
     formTitle: "Richiedi il tuo preventivo",
     formIntro: "Ti basta circa un minuto. Nessun impegno e le tue informazioni non vengono mai vendute.",
     nameLabel: "Nome",
@@ -365,7 +365,7 @@ export const it: Widen<Messages> = {
     sending: "Invio in corso…",
     // Informativa di consenso SMS mostrata all'opt-in.
     smsConsent:
-      "Fornendo il tuo numero di telefono e inviando questo modulo, accetti di ricevere chiamate e messaggi di testo da B&B Global Services in merito al tuo preventivo o alla tua richiesta assicurativa. La frequenza dei messaggi varia. Possono essere applicate tariffe per messaggi e dati. Rispondi STOP per annullare l'iscrizione o HELP per assistenza.",
+      "Facoltativo: Sì, accetto di ricevere chiamate e messaggi di testo da B&B Global Services in merito al mio preventivo o alla mia richiesta assicurativa. La frequenza dei messaggi varia. Possono essere applicate tariffe per messaggi e dati. Rispondi STOP per annullare l'iscrizione o HELP per assistenza. Il consenso non è una condizione di acquisto e puoi inviare questa richiesta anche senza.",
     legalIntro: "Consulta:",
     privacyPolicy: "Informativa sulla privacy",
     termsOfService: "Termini e condizioni",
@@ -373,7 +373,7 @@ export const it: Widen<Messages> = {
       "I preventivi e le coperture assicurative sono forniti tramite i broker assicurativi autorizzati con cui collaboriamo. B&B Global Services non è una compagnia assicurativa.",
     successTitle: "Grazie — abbiamo ricevuto la tua richiesta di preventivo.",
     successBody:
-      "Un membro del nostro team ti ricontatterà a breve per telefono, SMS o email in merito al tuo preventivo assicurativo. Se ci hai chiesto di scriverti via SMS, rispondi STOP in qualsiasi momento per annullare l'iscrizione oppure HELP per assistenza.",
+      "Un membro del nostro team ti ricontatterà a breve via email o telefono, e via SMS solo con consenso separato e autorizzazione verificata in merito al tuo preventivo assicurativo. Se ci hai chiesto di scriverti via SMS, rispondi STOP in qualsiasi momento per annullare l'iscrizione oppure HELP per assistenza.",
     errorGeneric: "Si è verificato un errore. Riprova oppure chiamaci.",
     stepsTitle: "Come funziona",
     steps: [
@@ -382,7 +382,7 @@ export const it: Widen<Messages> = {
         body: "Compila il breve modulo con nome, email, numero di telefono e ciò che vuoi assicurare.",
       },
       {
-        title: "Ti ricontattiamo per telefono o SMS",
+        title: "Ti ricontattiamo in merito alla tua richiesta",
         body: "Un membro del nostro team ti contatta in merito alla tua richiesta — con una telefonata, un messaggio di testo o un'email — per confermare i dettagli e rispondere alle tue domande.",
       },
       {
@@ -440,9 +440,9 @@ export const it: Widen<Messages> = {
     errorGeneric: "Si è verificato un errore.",
     successTitle: "Grazie — ti ricontatteremo a breve.",
     successBody:
-      "Un membro del nostro team ti ricontatterà entro un giorno lavorativo — per telefono, email o SMS — per fissare la tua discovery call.",
+      "Un membro del nostro team ti ricontatterà entro un giorno lavorativo — via email o telefono, e via SMS solo con consenso separato e autorizzazione verificata — per fissare la tua discovery call.",
     smsConsent:
-      "Fornendo il tuo numero di telefono e inviando questo modulo, accetti di ricevere chiamate e messaggi di testo da B&B Global Services LLC in merito alla tua richiesta. La frequenza dei messaggi varia. Possono essere applicate tariffe per messaggi e dati. Rispondi STOP per annullare l'iscrizione o HELP per assistenza.",
+      "Facoltativo: Sì, accetto di ricevere chiamate e messaggi di testo da B&B Global Services LLC in merito alla mia richiesta. La frequenza dei messaggi varia. Possono essere applicate tariffe per messaggi e dati. Rispondi STOP per annullare l'iscrizione o HELP per assistenza. Il consenso non è una condizione di acquisto e puoi inviare questa richiesta anche senza.",
     consent:
       "Inviando il modulo, accetti di essere contattato in merito alla tua richiesta. Rispettiamo la tua privacy e non condividiamo mai le tue informazioni.",
     privacyPolicy: "Informativa sulla privacy",

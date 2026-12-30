@@ -87,7 +87,7 @@ export const es: Widen<Messages> = {
     insuranceEyebrow: "Cotizaciones de Seguros",
     insuranceTitle: "¿Necesitas una Cotización de Seguro? Te Damos Seguimiento Personal.",
     insuranceBody:
-      "Además de nuestro trabajo en tecnología y fintech, B&B Global Services ayuda a personas y empresas a solicitar cotizaciones e información de seguros. Tú nos cuentas qué necesitas cubrir y nos dejas tu número de teléfono; después, un miembro de nuestro equipo te contacta por llamada telefónica, mensaje de texto o correo electrónico sobre tu solicitud, y trabajamos con corredores de seguros con licencia para conseguirte opciones. La frecuencia de los mensajes varía, pueden aplicarse tarifas de mensajes y datos, y puedes responder STOP en cualquier momento para darte de baja o HELP para obtener ayuda.",
+      "Además de nuestro trabajo en tecnología y fintech, B&B Global Services ayuda a personas y empresas a solicitar cotizaciones e información de seguros. Tú nos cuentas qué necesitas cubrir y nos dejas tu número de teléfono; después, un miembro de nuestro equipo te contacta por correo electrónico o teléfono, y por SMS solo con consentimiento separado y permiso verificado sobre tu solicitud, y trabajamos con corredores de seguros con licencia para conseguirte opciones. La frecuencia de los mensajes varía, pueden aplicarse tarifas de mensajes y datos, y puedes responder STOP en cualquier momento para darte de baja o HELP para obtener ayuda.",
     insuranceCta: "Solicita una Cotización de Seguro",
     faqEyebrow: "Preguntas Frecuentes",
     faqTitle: "Preguntas Comunes",
@@ -317,7 +317,7 @@ export const es: Widen<Messages> = {
       eyebrow: "Contacto",
       title: "Programa una Llamada de Descubrimiento",
       description:
-        "Solicita una cotización o consultoría y nuestro equipo te contactará sobre tu solicitud — por teléfono, correo o mensaje de texto si compartes tu número. Ya sea que estés construyendo una aplicación, modernizando tu cloud, mejorando la seguridad, dando soporte a tu personal o preparándote para la recuperación ante desastres — hablemos.",
+        "Solicita una cotización o consultoría y nuestro equipo te contactará sobre tu solicitud — por correo electrónico o teléfono, y por SMS solo con consentimiento separado y permiso verificado. Ya sea que estés construyendo una aplicación, modernizando tu cloud, mejorando la seguridad, dando soporte a tu personal o preparándote para la recuperación ante desastres — hablemos.",
       bookDirectTitle: "¿Prefieres reservar directamente?",
       bookDirectBody: "Elige un horario que te convenga y llegaremos preparados.",
       bookOnCalendly: "Reserva en Calendly",
@@ -340,7 +340,7 @@ export const es: Widen<Messages> = {
     eyebrow: "Cotizaciones de Seguros",
     title: "Solicita una Cotización de Seguro",
     description:
-      "Cuéntanos qué necesitas cubrir y cómo contactarte. B&B Global Services trabaja con corredores de seguros con licencia para conseguirte una cotización, y un miembro de nuestro equipo te da seguimiento por teléfono, mensaje de texto o correo electrónico sobre tu solicitud.",
+      "Cuéntanos qué necesitas cubrir y cómo contactarte. B&B Global Services trabaja con corredores de seguros con licencia para conseguirte una cotización, y un miembro de nuestro equipo te da seguimiento por correo electrónico o teléfono, y por SMS solo con consentimiento separado y permiso verificado sobre tu solicitud.",
     formTitle: "Solicita tu cotización",
     formIntro: "Toma alrededor de un minuto. Sin compromiso, y tu información nunca se vende.",
     nameLabel: "Nombre",
@@ -369,7 +369,7 @@ export const es: Widen<Messages> = {
     submit: "Solicitar Mi Cotización",
     sending: "Enviando…",
     smsConsent:
-      "Al proporcionar tu número de teléfono y enviar este formulario, aceptas recibir llamadas y mensajes de texto de B&B Global Services sobre tu cotización o solicitud de seguro. La frecuencia de los mensajes varía. Pueden aplicarse tarifas de mensajes y datos. Responde STOP para darte de baja o HELP para obtener ayuda.",
+      "Opcional: Sí, acepto recibir llamadas y mensajes de texto de B&B Global Services sobre mi cotización o solicitud de seguro. La frecuencia de los mensajes varía. Pueden aplicarse tarifas de mensajes y datos. Responde STOP para darte de baja o HELP para obtener ayuda. El consentimiento no es condición de ninguna compra y puedes enviar esta solicitud sin él.",
     legalIntro: "Lee nuestra",
     privacyPolicy: "Política de Privacidad",
     termsOfService: "Términos y Condiciones",
@@ -377,7 +377,7 @@ export const es: Widen<Messages> = {
       "Las cotizaciones y las coberturas de seguros se ofrecen a través de corredores de seguros con licencia con los que colaboramos. B&B Global Services no es una aseguradora.",
     successTitle: "Gracias — ya recibimos tu solicitud de cotización.",
     successBody:
-      "Un miembro de nuestro equipo te contactará muy pronto por teléfono, mensaje de texto o correo electrónico sobre tu cotización de seguro. Si nos pediste que te escribiéramos por mensaje de texto, responde STOP en cualquier momento para darte de baja o HELP para obtener ayuda.",
+      "Un miembro de nuestro equipo te contactará muy pronto por correo electrónico o teléfono, y por SMS solo con consentimiento separado y permiso verificado sobre tu cotización de seguro. Si nos pediste que te escribiéramos por mensaje de texto, responde STOP en cualquier momento para darte de baja o HELP para obtener ayuda.",
     errorGeneric: "Algo salió mal. Vuelve a intentarlo o llámanos.",
     stepsTitle: "Cómo funciona",
     steps: [
@@ -386,8 +386,8 @@ export const es: Widen<Messages> = {
         body: "Completa el formulario breve con tu nombre, correo electrónico, número de teléfono y lo que necesitas cubrir.",
       },
       {
-        title: "Te damos seguimiento por llamada o mensaje de texto",
-        body: "Un miembro de nuestro equipo te contacta sobre tu solicitud — por llamada telefónica, mensaje de texto o correo electrónico — para confirmar los detalles y responder tus preguntas.",
+        title: "Te damos seguimiento a tu solicitud",
+        body: "Un miembro de nuestro equipo te contacta sobre tu solicitud — por correo electrónico o teléfono, y por SMS solo con consentimiento separado y permiso verificado — para confirmar los detalles y responder tus preguntas.",
       },
       {
         title: "Recibes tu cotización",
@@ -445,9 +445,9 @@ export const es: Widen<Messages> = {
     errorGeneric: "Algo salió mal.",
     successTitle: "Gracias — nos pondremos en contacto muy pronto.",
     successBody:
-      "Un miembro de nuestro equipo te contactará dentro de un día hábil — por teléfono, correo o mensaje de texto — para programar tu llamada de descubrimiento.",
+      "Un miembro de nuestro equipo te contactará dentro de un día hábil — por correo electrónico o teléfono, y por SMS solo con consentimiento separado y permiso verificado — para programar tu llamada de descubrimiento.",
     smsConsent:
-      "Al proporcionar tu número de teléfono y enviar este formulario, aceptas recibir llamadas y mensajes de texto de B&B Global Services LLC sobre tu solicitud. La frecuencia de los mensajes varía. Pueden aplicarse tarifas de mensajes y datos. Responde STOP para darte de baja o HELP para obtener ayuda.",
+      "Opcional: Sí, acepto recibir llamadas y mensajes de texto de B&B Global Services LLC sobre mi solicitud. La frecuencia de los mensajes varía. Pueden aplicarse tarifas de mensajes y datos. Responde STOP para darte de baja o HELP para obtener ayuda. El consentimiento no es condición de ninguna compra y puedes enviar esta solicitud sin él.",
     consent:
       "Al enviar este formulario, aceptas que te contactemos sobre tu consulta. Respetamos tu privacidad y nunca compartimos tu información.",
     privacyPolicy: "Política de Privacidad",

@@ -34,6 +34,14 @@ function route(env = {}, transport = async () => { throw Error('unexpected trans
       if (name === 'next/server') return require('next/server');
       if (name === '@/lib/siteConfig') return { siteConfig: { email: 'public@example.test', url: 'https://example.test' } };
       if (name === '@/lib/rateLimit') return rateLimit;
+      if (/^@\/lib\/i18n\/messages\/(en|es|it|pt)$/.test(name)) {
+        const catalogExports = {};
+        const catalogSource = fs.readFileSync(name.replace('@/', '') + '.ts', 'utf8');
+        vm.runInNewContext(ts.transpileModule(catalogSource, {
+          compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
+        }).outputText, { exports: catalogExports });
+        return catalogExports;
+      }
       throw Error(`Unexpected import: ${name}`);
     },
     process: { env },
@@ -222,3 +230,90 @@ test('private contact recipient overrides legacy config only for contact lead no
   assert.deepEqual(JSON.parse(assessment.calls[0].options.body).to, ['team@example.test']);
   assert.deepEqual(JSON.parse(assessment.calls[1].options.body).to, [valid.email]);
 });
+
+test('no SMS selection or incomplete proof remains clearly ineligible in email, CRM and webhook', async () => {
+  const env = { ...emailEnv, HUBSPOT_PORTAL_ID: 'test', HUBSPOT_FORM_GUID: 'form', CONTACT_WEBHOOK_URL: 'https://receiver.example.test' };
+  const variants = [
+    { formType: 'insurance-quote', quoteType: 'Commercial', phone: '+16035550100' },
+    { phone: '+16035550100', smsConsent: false, consentText: 'Unselected' },
+    { phone: '+16035550100', smsConsent: true, consentText: '   ' },
+    { smsConsent: true, consentText: 'No phone' },
+  ];
+  for (const variant of variants) {
+    const r = route(env, async url => url.includes('hsforms') ? Response.json({ inlineMessage: 'accepted' }) :
+      url.includes('receiver.example.test') ? Response.json({ accepted: true, receiptId: 'test' }) : Response.json({ id: 'accepted' }));
+    assert.equal((await r.submit({ ...valid, ...variant })).status, 200);
+    const email = JSON.parse(r.calls.find(c => c.url.includes('resend.com')).options.body);
+    const crm = JSON.parse(r.calls.find(c => c.url.includes('hsforms')).options.body);
+    const webhook = JSON.parse(r.calls.find(c => c.url.includes('receiver.example.test')).options.body);
+    assert.match(email.html, /NOT GRANTED \/ INCOMPLETE — do not send SMS/);
+    const message = crm.fields.find(f => f.name === 'message').value;
+    assert.match(message, /NOT GRANTED \/ INCOMPLETE — do not send SMS/);
+    assert.match(message, /Submitted at: \d{4}-\d{2}-\d{2}T/);
+    assert.ok(message.endsWith(valid.message));
+    assert.equal(webhook.smsConsent, false);
+    assert.equal(webhook.consentText, '');
+  }
+});
+
+test('client-reported positive consent forwards disclosure and timestamp without asserting verified permission', async () => {
+  const env = { ...emailEnv, HUBSPOT_PORTAL_ID: 'test', HUBSPOT_FORM_GUID: 'form', CONTACT_WEBHOOK_URL: 'https://receiver.example.test' };
+  const r = route(env, async url => url.includes('hsforms') ? Response.json({ inlineMessage: 'accepted' }) :
+    url.includes('receiver.example.test') ? Response.json({ accepted: true, receiptId: 'test' }) : Response.json({ id: 'accepted' }));
+  const disclosure = 'Optional: Yes, I agree to receive calls and text messages from B&B Global Services about my insurance quote/request. Message frequency varies. Msg & data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of any purchase, and you can send this request without it.';
+  assert.equal((await r.submit({ ...valid, formType: 'insurance-quote', quoteType: 'Commercial', phone: '+16035550100', smsConsent: true, consentText: disclosure })).status, 200);
+  const email = JSON.parse(r.calls.find(c => c.url.includes('resend.com')).options.body);
+  const crm = JSON.parse(r.calls.find(c => c.url.includes('hsforms')).options.body);
+  const webhook = JSON.parse(r.calls.find(c => c.url.includes('receiver.example.test')).options.body);
+  assert.match(email.html, /REPORTED YES — verify explicit opt-in and current permission before SMS/);
+  assert.match(email.html, /Client-reported consent disclosure/);
+  assert.ok(email.html.includes('B&amp;B Global Services'));
+  const message = crm.fields.find(f => f.name === 'message').value;
+  assert.match(message, /REPORTED YES — verify explicit opt-in and current permission before SMS/);
+  assert.ok(message.includes(disclosure));
+  assert.ok(message.includes(webhook.submittedAt));
+  assert.ok(message.endsWith(valid.message));
+  assert.equal(webhook.smsConsent, true);
+  assert.equal(webhook.consentText, disclosure);
+  assert.equal(webhook.smsSendAllowed, false);
+  assert.equal(webhook.consentLocale, 'en');
+  assert.equal(webhook.consentVersion, 'optional-sms-catalog-v1');
+  assert.equal(webhook.consentPhone, '+16035550100');
+});
+
+const exactContactDisclosure = 'Optional: Yes, I agree to receive calls and text messages from B&B Global Services LLC about my request. Message frequency varies. Msg & data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of any purchase, and you can send this request without it.';
+for (const [name, variant] of [
+  ['invented disclosure', { phone: '+16035550100', consentText: 'I consent to absolutely anything' }],
+  ['invalid phone', { phone: 'not a phone', consentText: exactContactDisclosure }],
+  ['wrong form disclosure', { phone: '+16035550100', formType: 'insurance-quote', consentText: exactContactDisclosure }],
+]) {
+  test('unverified consent rejected: ' + name, async () => {
+    const r = route({ CONTACT_WEBHOOK_URL: 'https://receiver.example.test' }, async () => Response.json({ accepted: true, receiptId: 'test' }));
+    assert.equal((await r.submit({ ...valid, ...variant, smsConsent: true })).status, 200);
+    const body = JSON.parse(r.calls[0].options.body);
+    assert.equal(body.smsConsent, false);
+    assert.equal(body.consentText, '');
+  });
+}
+
+for (const locale of ['en', 'es', 'it', 'pt']) {
+  for (const formType of ['contact', 'insurance-quote']) {
+    test('canonical reported consent only: ' + locale + ' ' + formType, async () => {
+      const catalogExports = {};
+      const code = fs.readFileSync('lib/i18n/messages/' + locale + '.ts', 'utf8');
+      vm.runInNewContext(ts.transpileModule(code, {
+        compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
+      }).outputText, { exports: catalogExports });
+      const catalog = catalogExports[locale];
+      const consentText = formType === 'insurance-quote' ? catalog.quote.smsConsent : catalog.form.smsConsent;
+      const r = route({ CONTACT_WEBHOOK_URL: 'https://receiver.example.test' }, async () => Response.json({ accepted: true, receiptId: 'test' }));
+      assert.equal((await r.submit({ ...valid, formType, phone: '+1 (603) 555-0100', smsConsent: true, consentText })).status, 200);
+      const body = JSON.parse(r.calls[0].options.body);
+      assert.equal(body.smsConsent, true);
+      assert.equal(body.smsSendAllowed, false);
+      assert.equal(body.consentPhone, '+16035550100');
+      assert.equal(body.consentText, consentText);
+      assert.equal(body.consentLocale, locale);
+    });
+  }
+}

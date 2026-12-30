@@ -361,7 +361,7 @@ export const en = {
     sending: "Sending…",
     // VERBATIM — carrier-verified SMS opt-in disclosure. Do not edit.
     smsConsent:
-      "By providing your phone number and submitting this form, you agree to receive calls and text messages from B&B Global Services about your insurance quote/request. Message frequency varies. Msg & data rates may apply. Reply STOP to opt out, HELP for help.",
+      "Optional: Yes, I agree to receive calls and text messages from B&B Global Services about my insurance quote/request. Message frequency varies. Msg & data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of any purchase, and you can send this request without it.",
     legalIntro: "Read our",
     privacyPolicy: "Privacy Policy",
     termsOfService: "Terms & Conditions",
@@ -438,7 +438,7 @@ export const en = {
     // Carrier-required SMS consent disclosure. Keep this English text EXACT —
     // Twilio/carriers verify it verbatim during toll-free SMS verification.
     smsConsent:
-      "By providing your phone number and submitting this form, you agree to receive calls and text messages from B&B Global Services LLC about your request. Message frequency varies. Msg & data rates may apply. Reply STOP to opt out, HELP for help.",
+      "Optional: Yes, I agree to receive calls and text messages from B&B Global Services LLC about my request. Message frequency varies. Msg & data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of any purchase, and you can send this request without it.",
     consent:
       "By submitting, you agree to be contacted about your inquiry. We respect your privacy and never share your information.",
     privacyPolicy: "Privacy Policy",

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Icon } from "./Icon";
 import { cn } from "./ui";
 import type { Messages } from "@/lib/i18n/messages/en";
+import { needsInternationalSmsPhone } from "@/lib/smsConsentPhone";
 
 // Submitted option VALUES stay in English so lead scoring, CRM fields, and
 // notification emails remain stable across locales; only labels translate.
@@ -59,11 +60,13 @@ const labelClass = "block text-sm font-medium text-navy-800";
 export function ContactForm({ t, initialService = "", serviceLabels = {} }: { t: Messages["form"]; initialService?: string; serviceLabels?: Record<string, string> }) {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string>("");
+  const [smsPhoneError, setSmsPhoneError] = useState(false);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setStatus("submitting");
+    if (status === "submitting") return;
     setError("");
+    setSmsPhoneError(false);
 
     const form = e.currentTarget;
     const { sms_consent, ...data } = Object.fromEntries(new FormData(form).entries());
@@ -76,6 +79,15 @@ export function ContactForm({ t, initialService = "", serviceLabels = {} }: { t:
       return;
     }
 
+    if (needsInternationalSmsPhone(smsConsent, data.phone)) {
+      setStatus("idle");
+      setSmsPhoneError(true);
+      const field = form.elements.namedItem("phone");
+      if (field instanceof HTMLInputElement) field.focus();
+      return;
+    }
+
+    setStatus("submitting");
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
@@ -144,7 +156,21 @@ export function ContactForm({ t, initialService = "", serviceLabels = {} }: { t:
           <label htmlFor="phone" className={labelClass}>
             {t.phone}
           </label>
-          <input id="phone" name="phone" type="tel" className={inputClass} placeholder="(555) 555-5555" />
+          <input
+            id="phone"
+            name="phone"
+            type="tel"
+            autoComplete="tel"
+            className={inputClass}
+            placeholder={t.phonePlaceholder}
+            aria-describedby={smsPhoneError ? "phone-sms-help phone-sms-error" : "phone-sms-help"}
+            aria-invalid={smsPhoneError || undefined}
+            onChange={() => setSmsPhoneError(false)}
+          />
+          <p id="phone-sms-help" className="mt-1 text-xs text-navy-600">{t.smsPhoneHelp}</p>
+          {smsPhoneError && (
+            <p id="phone-sms-error" role="alert" className="mt-1 text-xs text-red-700">{t.smsPhoneError}</p>
+          )}
         </div>
         <div>
           <label htmlFor="companySize" className={labelClass}>
@@ -215,7 +241,7 @@ export function ContactForm({ t, initialService = "", serviceLabels = {} }: { t:
       {/* SMS consent: separate, unticked and optional, kept directly adjacent to
           the submit button for carrier verification. Leaving it blank still submits. */}
       <label className="mt-6 flex items-start gap-3 text-xs leading-relaxed text-navy-600">
-        <input type="checkbox" name="sms_consent" className="mt-0.5 h-4 w-4 shrink-0" />
+        <input type="checkbox" name="sms_consent" className="mt-0.5 h-4 w-4 shrink-0" onChange={() => setSmsPhoneError(false)} />
         <span>{t.smsConsent}</span>
       </label>
 

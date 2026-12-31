@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Icon } from "./Icon";
 import { cn } from "./ui";
 import type { Messages } from "@/lib/i18n/messages/en";
+import { needsInternationalSmsPhone } from "@/lib/smsConsentPhone";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -17,17 +18,19 @@ const labelClass = "block text-sm font-medium text-navy-800";
  * Insurance quote request form. SMS consent is a separate, unticked, OPTIONAL
  * checkbox directly above the submit button (carriers reject forms where texting
  * consent is required to submit, Twilio error 30923). Only when it is ticked is
- * `smsConsent` + `consentText` sent, so the exact wording the person agreed
- * to is recorded with a timestamp as proof of express written consent.
+ * `smsConsent` + `consentText` are sent as a client-reported selection. This
+ * does not independently prove identity, consent or authorization to text.
  */
 export function QuoteForm({ t }: { t: Messages["quote"] }) {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string>("");
+  const [smsPhoneError, setSmsPhoneError] = useState(false);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setStatus("submitting");
+    if (status === "submitting") return;
     setError("");
+    setSmsPhoneError(false);
 
     const form = e.currentTarget;
     const { sms_consent, ...data } = Object.fromEntries(new FormData(form).entries());
@@ -40,6 +43,15 @@ export function QuoteForm({ t }: { t: Messages["quote"] }) {
       return;
     }
 
+    if (needsInternationalSmsPhone(smsConsent, data.phone)) {
+      setStatus("idle");
+      setSmsPhoneError(true);
+      const field = form.elements.namedItem("phone");
+      if (field instanceof HTMLInputElement) field.focus();
+      return;
+    }
+
+    setStatus("submitting");
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
@@ -131,7 +143,14 @@ export function QuoteForm({ t }: { t: Messages["quote"] }) {
             autoComplete="tel"
             className={inputClass}
             placeholder={t.phonePlaceholder}
+            aria-describedby={smsPhoneError ? "phone-sms-help phone-sms-error" : "phone-sms-help"}
+            aria-invalid={smsPhoneError || undefined}
+            onChange={() => setSmsPhoneError(false)}
           />
+          <p id="phone-sms-help" className="mt-1 text-xs text-navy-600">{t.smsPhoneHelp}</p>
+          {smsPhoneError && (
+            <p id="phone-sms-error" role="alert" className="mt-1 text-xs text-red-700">{t.smsPhoneError}</p>
+          )}
         </div>
         <div>
           <label htmlFor="quoteType" className={labelClass}>
@@ -164,13 +183,13 @@ export function QuoteForm({ t }: { t: Messages["quote"] }) {
       </div>
 
       {status === "error" && (
-        <p className="mt-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>
+        <p role="alert" className="mt-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>
       )}
 
       {/* SMS consent: separate, unticked and optional, kept directly adjacent to
           the submit button. Leaving it blank still submits the request. */}
       <label className="mt-6 flex items-start gap-3 rounded-lg border border-navy-100 bg-navy-50 p-4 text-xs leading-relaxed text-navy-700">
-        <input type="checkbox" name="sms_consent" className="mt-0.5 h-4 w-4 shrink-0" />
+        <input type="checkbox" name="sms_consent" className="mt-0.5 h-4 w-4 shrink-0" onChange={() => setSmsPhoneError(false)} />
         <span>{t.smsConsent}</span>
       </label>
 

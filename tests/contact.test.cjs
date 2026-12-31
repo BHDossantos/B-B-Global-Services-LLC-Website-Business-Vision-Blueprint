@@ -34,6 +34,13 @@ function route(env = {}, transport = async () => { throw Error('unexpected trans
       if (name === 'next/server') return require('next/server');
       if (name === '@/lib/siteConfig') return { siteConfig: { email: 'public@example.test', url: 'https://example.test' } };
       if (name === '@/lib/rateLimit') return rateLimit;
+      if (name === '@/lib/smsConsentPhone') {
+        const phoneExports = {};
+        vm.runInNewContext(ts.transpileModule(fs.readFileSync('lib/smsConsentPhone.ts', 'utf8'), {
+          compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
+        }).outputText, { exports: phoneExports });
+        return phoneExports;
+      }
       if (/^@\/lib\/i18n\/messages\/(en|es|it|pt)$/.test(name)) {
         const catalogExports = {};
         const catalogSource = fs.readFileSync(name.replace('@/', '') + '.ts', 'utf8');

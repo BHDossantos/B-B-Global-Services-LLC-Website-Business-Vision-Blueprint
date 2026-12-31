@@ -343,7 +343,9 @@ export const it: Widen<Messages> = {
     emailLabel: "Email",
     emailPlaceholder: "maria@esempio.com",
     phoneLabel: "Numero di telefono",
-    phonePlaceholder: "(555) 555-5555",
+    phonePlaceholder: "+39 300 000 0000",
+    smsPhoneHelp: "Per ricevere SMS facoltativi, includi + e il prefisso internazionale. Puoi usare un numero locale se non selezioni gli SMS.",
+    smsPhoneError: "Inserisci un numero con + e il prefisso internazionale oppure lascia deselezionata la casella facoltativa degli SMS per continuare.",
     typeLabel: "Per cosa ti serve un preventivo?",
     typeSelect: "Seleziona…",
     types: [
@@ -383,7 +385,7 @@ export const it: Widen<Messages> = {
       },
       {
         title: "Ti ricontattiamo in merito alla tua richiesta",
-        body: "Un membro del nostro team ti contatta in merito alla tua richiesta — con una telefonata, un messaggio di testo o un'email — per confermare i dettagli e rispondere alle tue domande.",
+        body: "Un membro del nostro team ti contatta in merito alla tua richiesta — via email o telefono, e via SMS solo con consenso separato e autorizzazione verificata — per confermare i dettagli e rispondere alle tue domande.",
       },
       {
         title: "Ricevi il tuo preventivo",
@@ -405,6 +407,9 @@ export const it: Widen<Messages> = {
     company: "Azienda",
     email: "Email",
     phone: "Telefono",
+    phonePlaceholder: "+39 300 000 0000",
+    smsPhoneHelp: "Per ricevere SMS facoltativi, includi + e il prefisso internazionale. Puoi usare un numero locale se non selezioni gli SMS.",
+    smsPhoneError: "Inserisci un numero con + e il prefisso internazionale oppure lascia deselezionata la casella facoltativa degli SMS per continuare.",
     companySize: "Dimensione dell'azienda",
     serviceNeeded: "Servizio richiesto",
     budgetRange: "Fascia di budget",

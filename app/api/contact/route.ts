@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { siteConfig } from "@/lib/siteConfig";
 import { rateLimited } from "@/lib/rateLimit";
+import { normalizeSmsConsentPhone } from "@/lib/smsConsentPhone";
 import { en } from "@/lib/i18n/messages/en";
 import { es } from "@/lib/i18n/messages/es";
 import { it } from "@/lib/i18n/messages/it";
@@ -62,9 +63,9 @@ const CONSENT_CATALOG = { en, es, it, pt };
  * is still unverified. Do not infer a country code or prove phone ownership.
  */
 function reportedConsent(data: ContactPayload) {
-  const phone = (data.phone || "").trim().replace(/[ ().-]/g, "");
+  const phone = normalizeSmsConsentPhone(data.phone);
   const form = data.formType || "contact";
-  if (data.smsConsent !== true || !/^\+[1-9]\d{7,14}$/.test(phone) ||
+  if (data.smsConsent !== true || phone === null ||
       (form !== "contact" && form !== "insurance-quote")) return null;
   for (const [locale, catalog] of Object.entries(CONSENT_CATALOG)) {
     const text = form === "insurance-quote" ? catalog.quote.smsConsent : catalog.form.smsConsent;

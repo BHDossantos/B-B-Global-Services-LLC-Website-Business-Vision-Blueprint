@@ -343,7 +343,9 @@ export const pt: Widen<Messages> = {
     emailLabel: "E-mail",
     emailPlaceholder: "ana@exemplo.com",
     phoneLabel: "Telefone",
-    phonePlaceholder: "(11) 99999-9999",
+    phonePlaceholder: "+55 11 90000 0000",
+    smsPhoneHelp: "Para receber SMS, se quiser, inclua + e o código do país. Você pode usar um número local se não marcar a opção de SMS.",
+    smsPhoneError: "Informe um número com + e o código do país ou deixe a opção de SMS desmarcada para continuar.",
     typeLabel: "Para que você precisa de cotação?",
     typeSelect: "Selecione…",
     types: [
@@ -382,7 +384,7 @@ export const pt: Widen<Messages> = {
         body: "Preencha o formulário rápido com seu nome, e-mail, telefone e o que você precisa proteger.",
       },
       {
-        title: "Entramos em contato por ligação ou mensagem",
+        title: "Entramos em contato sobre a solicitação",
         body: "Um integrante da nossa equipe fala com você sobre a solicitação — por e-mail ou telefone, e por SMS somente com consentimento separado e permissão verificada — para confirmar detalhes e tirar dúvidas.",
       },
       {
@@ -403,6 +405,9 @@ export const pt: Widen<Messages> = {
     company: "Empresa",
     email: "E-mail",
     phone: "Telefone",
+    phonePlaceholder: "+55 11 90000 0000",
+    smsPhoneHelp: "Para receber SMS, se quiser, inclua + e o código do país. Você pode usar um número local se não marcar a opção de SMS.",
+    smsPhoneError: "Informe um número com + e o código do país ou deixe a opção de SMS desmarcada para continuar.",
     companySize: "Porte da empresa",
     serviceNeeded: "Serviço necessário",
     budgetRange: "Faixa de orçamento",

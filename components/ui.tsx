@@ -47,9 +47,22 @@ export function Section({
   );
 }
 
-export function Eyebrow({ children }: { children: ReactNode }) {
+// accent-700 reads at 4.5:1+ on white and on muted navy-50 sections;
+// accent-300 is used on dark sections.
+export function Eyebrow({
+  children,
+  light,
+}: {
+  children: ReactNode;
+  light?: boolean;
+}) {
   return (
-    <span className="inline-block text-sm font-semibold uppercase tracking-widest text-accent-600">
+    <span
+      className={cn(
+        "inline-block text-sm font-semibold uppercase tracking-widest",
+        light ? "text-accent-300" : "text-accent-700"
+      )}
+    >
       {children}
     </span>
   );
@@ -75,7 +88,7 @@ export function SectionHeading({
         align === "center" && "mx-auto text-center"
       )}
     >
-      {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
+      {eyebrow ? <Eyebrow light={light}>{eyebrow}</Eyebrow> : null}
       <h2
         className={cn(
           "mt-3 text-3xl font-bold tracking-tight sm:text-4xl",
@@ -117,7 +130,7 @@ export function Button({
     "inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3 text-base font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-accent-400";
   const variants = {
     primary:
-      "bg-accent-500 text-white hover:bg-accent-600 shadow-sm shadow-accent-500/30",
+      "bg-accent-600 text-white hover:bg-accent-700 shadow-sm shadow-accent-600/30",
     secondary:
       "bg-navy-900 text-white hover:bg-navy-800",
     ghost:

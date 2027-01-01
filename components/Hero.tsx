@@ -62,7 +62,7 @@ export function Hero({ m }: { m: Messages }) {
               ))}
             </ul>
 
-            <p className="mt-8 max-w-lg text-sm leading-relaxed text-navy-400">
+            <p className="mt-8 max-w-lg text-sm leading-relaxed text-navy-300">
               {m.hero.trustLine}
             </p>
           </div>

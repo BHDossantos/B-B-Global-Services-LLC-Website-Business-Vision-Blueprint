@@ -35,7 +35,7 @@ export function StickyCTA({ label = "Book a Consultation" }: { label?: string })
     >
       <Link
         href={siteConfig.bookingUrl}
-        className="inline-flex items-center gap-2 rounded-full bg-accent-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-accent-500/30 transition hover:bg-accent-600"
+        className="inline-flex items-center gap-2 rounded-full bg-accent-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-accent-500/30 transition hover:bg-accent-700"
       >
         <Icon name="calendar" className="h-4 w-4" />
         {label}

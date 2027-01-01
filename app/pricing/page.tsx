@@ -4,6 +4,8 @@ import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
 import { Section, SectionHeading, Button, Card, cn } from "@/components/ui";
 import { CTABanner } from "@/components/CTABanner";
+import { FAQAccordion } from "@/components/FAQAccordion";
+import { FaqJsonLd } from "@/components/JsonLd";
 import { Icon } from "@/components/Icon";
 import { siteConfig } from "@/lib/siteConfig";
 import { localizedServices, localizedSiteContent } from "@/lib/content/i18n";
@@ -27,6 +29,7 @@ export default async function PricingPage() {
   const { engagementOffers } = localizedSiteContent(activeLocale);
   return (
     <>
+      <FaqJsonLd items={t.faqs} />
       <PageHeader
         eyebrow={t.eyebrow}
         title={t.title}
@@ -83,8 +86,20 @@ export default async function PricingPage() {
         </div>
       </Section>
 
-      {/* Ways to start */}
+      {/* Questions buyers ask before booking the check */}
       <Section muted>
+        <SectionHeading
+          align="center"
+          eyebrow={t.faqEyebrow}
+          title={t.faqTitle}
+        />
+        <div className="mx-auto mt-10 max-w-3xl">
+          <FAQAccordion items={t.faqs} />
+        </div>
+      </Section>
+
+      {/* Ways to start */}
+      <Section>
         <SectionHeading
           align="center"
           eyebrow={t.startEyebrow}
@@ -141,7 +156,7 @@ export default async function PricingPage() {
       </Section>
 
       {/* How we price */}
-      <Section>
+      <Section muted>
         <SectionHeading
           eyebrow={t.howEyebrow}
           title={t.howTitle}
@@ -161,7 +176,7 @@ export default async function PricingPage() {
       </Section>
 
       {/* Services list (no prices) */}
-      <Section muted>
+      <Section>
         <SectionHeading
           eyebrow={t.deliverEyebrow}
           title={t.deliverTitle}

@@ -218,7 +218,7 @@ export const it: Widen<Messages> = {
       models: [
         {
           title: "Assessment a perimetro fisso",
-          body: "Analisi chiare e con tempi definiti, con deliverable precisi — come il Check-up Tecnologico — così sai esattamente cosa otterrai e quanto costa prima di iniziare.",
+          body: "Analisi chiare e con tempi definiti, con deliverable precisi — come il Check costi cloud e affidabilità da €750 — così sai esattamente cosa otterrai e quanto costa prima di iniziare.",
         },
         {
           title: "Progetti basati sul valore",
@@ -237,6 +237,39 @@ export const it: Widen<Messages> = {
       ctaCopy:
         "Fai il Check-up Tecnologico gratuito o prenota una breve call — ti consiglieremo il punto di partenza più adatto e ti forniremo una proposta chiara e personalizzata.",
       ctaButton: "Parla con un esperto",
+      seeWhatsIncluded: "Scopri cosa include",
+      faqEyebrow: "Prima di prenotare",
+      faqTitle: "Domande sul check da €750",
+      faqs: [
+        {
+          question: "Cosa succede durante il check di 5 giorni?",
+          answer: "Analizziamo la tua spesa cloud, l'affidabilità e la pipeline di rilascio. Ricevi i rischi classificati alti o medi su costi, affidabilità, sicurezza e rilascio, una stima in euro per ogni perdita, le tre perdite principali ordinate per impatto in euro e un piano a prezzo fisso per risolverle. Si chiude con una call di 30 minuti con Bruno per discutere i risultati.",
+        },
+        {
+          question: "In cosa è diverso dal Check-up Tecnologico gratuito?",
+          answer: "Il Check-up gratuito è un'autovalutazione online di 2 minuti: rispondi a otto domande e ottieni una prima lettura di dove ti trovi. Il check da €750 è lavoro pratico sulla tua spesa cloud, sui tuoi sistemi e sulla tua pipeline reali, in 5 giorni.",
+        },
+        {
+          question: "E se non proseguiamo con lo sprint?",
+          answer: "Il piano di intervento resta tuo. Può realizzarlo il tuo team o un altro fornitore, e non c'è alcun obbligo di continuare con noi.",
+        },
+        {
+          question: "Come funziona lo sconto dei €750?",
+          answer: "Se prosegui con lo Sprint di affidabilità in produzione da €4.500, i €750 vengono scalati per intero, quindi il check non ti costa nulla in più.",
+        },
+        {
+          question: "Come si paga?",
+          answer: "Entrambi hanno un prezzo fisso, non una tariffa oraria. Il check costa €750, fatturati prima di iniziare. Lo sprint costa €4.500, con metà alla firma.",
+        },
+        {
+          question: "Con quali cloud lavorate?",
+          answer: "AWS, Microsoft Azure e Google Cloud.",
+        },
+        {
+          question: "A cosa serve la call di 20 minuti?",
+          answer: "È una breve conversazione per capire se il check è adatto alla tua situazione, prima che tu ti impegni in qualsiasi cosa.",
+        },
+      ],
     },
     about: {
       eyebrow: "Chi siamo",

@@ -1,0 +1,14 @@
+plugins {
+    id 'com.android.application' version '8.9.3'
+}
+android {
+    namespace 'net.bnbglobal.mobile'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'net.bnbglobal.mobile'
+        minSdk 28
+        targetSdk 34
+        versionCode 1
+        versionName '0.1.0'
+    }
+}
